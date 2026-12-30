@@ -7,47 +7,45 @@
   <title>Rafiya Construction &amp; Engineering | Geotechnical, Structural &amp; Digital Store</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f8fafc;
-      --surface-2: #f1f5f9;
-      --ink: #0f172a;
-      --ink-2: #334155;
-      --muted: #64748b;
-      --navy: #0f172a;
-      --navy-2: #1e293b;
-      --gold: #d97706;
-      --gold-bright: #f59e0b;
-      --gold-soft: rgba(217, 119, 6, 0.12);
-      --border: #e2e8f0;
-      --success: #16a34a;
-      --danger: #dc2626;
+      --navy: #0a1628;
+      --navy-2: #0f1e36;
+      --navy-3: #152744;
+      --gold: #f5a623;
+      --gold-dark: #d48c10;
+      --gold-soft: rgba(245, 166, 35, 0.14);
+      --white: #ffffff;
+      --light: #e8ecf2;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.12);
+      --card-bg: #10203a;
+      --danger: #ef4444;
+      --success: #22c55e;
       --radius: 14px;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.15);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: "Hind Siliguri", "Plus Jakarta Sans", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.7;
+      font-family: "Hind Siliguri", "Poppins", system-ui, sans-serif;
+      background: var(--navy);
+      color: var(--light);
+      line-height: 1.75;
       overflow-x: hidden;
     }
     img { display: block; max-width: 100%; }
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font-family: inherit; }
 
-    /* Top Utility Bar */
+    /* Top bar */
     .topbar {
-      background: var(--navy);
-      color: #cbd5e1;
+      background: #060d18;
+      color: var(--muted);
       font-size: 13px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
       max-width: 1280px;
@@ -59,8 +57,8 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .topbar-left, .topbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-    .topbar a:hover { color: var(--gold-bright); }
+    .topbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .topbar a:hover { color: var(--gold); }
     .sync-pill {
       display: inline-flex;
       align-items: center;
@@ -68,20 +66,21 @@
       padding: 3px 10px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 600;
-      background: rgba(255,255,255,0.08);
-      color: #e2e8f0;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
     }
-    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-bright); }
-    .sync-pill.cloud .sync-dot { background: #22c55e; }
-    .sync-pill.local .sync-dot { background: #f59e0b; }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+    .sync-pill.cloud .sync-dot { background: var(--success); }
+    .sync-pill.warn .sync-dot { background: var(--gold); }
+    .sync-pill.err .sync-dot { background: var(--danger); }
 
-    /* Main Header */
+    /* Header */
     header.main-header {
       position: sticky;
       top: 0;
       z-index: 900;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(10, 22, 40, 0.96);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -94,60 +93,48 @@
       justify-content: space-between;
       gap: 16px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; background: none; border: none; text-align: left; color: var(--white); }
     .brand img {
       width: 48px; height: 48px; border-radius: 10px; object-fit: cover;
-      border: 1px solid var(--border); background: var(--surface);
+      border: 1px solid var(--border); background: var(--navy-3);
     }
-    .brand-title { font-weight: 800; font-size: 17px; color: var(--navy); line-height: 1.2; }
+    .brand-title { font-family: "Poppins", "Hind Siliguri", sans-serif; font-weight: 800; font-size: 16px; color: var(--gold); line-height: 1.2; }
     .brand-sub { font-size: 12px; color: var(--muted); }
 
     nav.primary-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
     .nav-tab {
-      padding: 9px 14px;
+      padding: 9px 13px;
       border-radius: 9px;
       font-weight: 700;
-      font-size: 14px;
-      color: var(--ink-2);
+      font-size: 13.5px;
+      color: var(--light);
       background: transparent;
       border: none;
       cursor: pointer;
       transition: 0.2s;
     }
-    .nav-tab:hover { background: var(--surface-2); color: var(--navy); }
-    .nav-tab.active { background: var(--navy); color: #fff; }
-    .nav-store-btn {
-      background: var(--gold);
-      color: #fff;
-      padding: 9px 16px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 14px;
-      border: none;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .nav-store-btn:hover { background: var(--gold-bright); color: var(--navy); }
+    .nav-tab:hover { background: rgba(245, 166, 35, 0.12); color: var(--gold); }
+    .nav-tab.active { background: var(--gold); color: var(--navy); }
     .hamburger {
       display: none;
       width: 42px; height: 42px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface);
-      font-size: 20px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--navy-3);
+      color: var(--gold); font-size: 20px; cursor: pointer;
     }
 
     /* Admin Floating Bar */
     .admin-bar {
       position: fixed;
       left: 50%;
-      bottom: 22px;
+      bottom: 20px;
       transform: translateX(-50%);
       z-index: 1200;
-      background: var(--navy);
-      color: #fff;
-      border: 1px solid rgba(245, 158, 11, 0.55);
+      background: rgba(6, 13, 24, 0.96);
+      color: var(--white);
+      border: 1px solid rgba(245, 166, 35, 0.55);
       border-radius: 999px;
       padding: 8px 14px;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -161,25 +148,25 @@
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      background: rgba(255,255,255,0.12);
-      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
       transition: 0.2s;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
-    .admin-btn:hover { background: rgba(255,255,255,0.22); }
+    .admin-btn:hover { background: rgba(255, 255, 255, 0.22); }
     .admin-btn.primary { background: var(--gold); color: var(--navy); }
-    .admin-btn.active { background: #16a34a; color: #fff; }
-    .admin-btn.danger { background: rgba(220,38,38,0.25); color: #fecaca; }
+    .admin-btn.active { background: var(--success); color: #fff; }
+    .admin-btn.danger { background: rgba(239, 68, 68, 0.25); color: #fecaca; }
 
-    /* Inline Edit Mode Visuals */
+    /* Inline edit visuals */
     body.edit-mode [data-editable] {
       outline: 2px dashed var(--gold);
       outline-offset: 3px;
       border-radius: 6px;
       cursor: text;
-      background: rgba(245, 158, 11, 0.08);
+      background: rgba(245, 166, 35, 0.1);
     }
     .img-edit-wrap { position: relative; }
     .img-edit-badge {
@@ -189,127 +176,111 @@
       top: 10px;
       z-index: 25;
       background: var(--navy);
-      color: #fff;
-      border: 1.5px solid var(--gold-bright);
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
       border-radius: 8px;
       padding: 5px 10px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: var(--shadow);
     }
     body.edit-mode .img-edit-badge { display: inline-flex; align-items: center; gap: 4px; }
 
-    /* Tab Views */
+    /* Tabs */
     .tab-view { display: none; }
-    .tab-view.active { display: block; animation: fadeIn 0.25s ease; }
+    .tab-view.active { display: block; animation: fadeIn 0.22s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-    /* Container & Sections */
+    /* Layout */
     .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
-    section.block { padding: 76px 0; }
-    section.block.alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    section.block.dark { background: var(--navy); color: #fff; }
+    section.block { padding: 72px 0; }
+    section.block.alt { background: var(--navy-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
       font-size: 12px; font-weight: 800; letter-spacing: 0.08em;
       text-transform: uppercase; color: var(--gold);
-      background: var(--gold-soft); padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+      background: var(--gold-soft); border: 1px solid rgba(245, 166, 35, 0.3);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
     }
-    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 38px; }
-    .section-head h2 { font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; line-height: 1.2; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 34px; }
+    .section-head h2 { font-size: clamp(25px, 3.2vw, 38px); font-weight: 800; color: var(--white); line-height: 1.2; }
     .section-head p { max-width: 580px; color: var(--muted); font-size: 15px; }
-    section.block.dark .section-head p { color: #cbd5e1; }
 
     /* Hero */
-    .hero { position: relative; min-height: 560px; background: var(--navy); overflow: hidden; }
-    .hero-slide {
-      display: none;
-      position: relative;
-      min-height: 560px;
-      align-items: center;
-    }
+    .hero { position: relative; min-height: 540px; background: var(--navy); overflow: hidden; }
+    .hero-slide { display: none; position: relative; min-height: 540px; align-items: center; }
     .hero-slide.active { display: flex; }
-    .hero-slide img.bg {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; opacity: 0.36;
-    }
+    .hero-slide img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.34; }
     .hero-scrim {
       position: absolute; inset: 0;
-      background: linear-gradient(95deg, rgba(15,23,42,0.92) 0%, rgba(15,23,42,0.68) 55%, rgba(15,23,42,0.35) 100%);
+      background: linear-gradient(95deg, rgba(10, 22, 40, 0.94) 0%, rgba(15, 30, 54, 0.78) 58%, rgba(10, 22, 40, 0.42) 100%);
     }
-    .hero-content { position: relative; z-index: 5; max-width: 720px; padding: 64px 0; color: #fff; }
-    .hero-content h1 { font-size: clamp(32px, 4.6vw, 54px); font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
-    .hero-content p { font-size: 17px; color: #e2e8f0; margin-bottom: 26px; }
+    .hero-content { position: relative; z-index: 5; max-width: 720px; padding: 64px 0; color: var(--white); }
+    .hero-content h1 { font-size: clamp(30px, 4.5vw, 52px); font-weight: 900; line-height: 1.15; margin-bottom: 16px; color: var(--white); }
+    .hero-content p { font-size: 17px; color: var(--light); margin-bottom: 24px; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 14.5px;
+      padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
       border: 1.5px solid transparent; cursor: pointer; transition: 0.2s;
     }
-    .btn-gold { background: var(--gold); color: #fff; }
-    .btn-gold:hover { background: var(--gold-bright); color: var(--navy); }
-    .btn-navy { background: var(--navy); color: #fff; }
-    .btn-navy:hover { background: var(--navy-2); }
-    .btn-outline { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.35); }
-    .btn-outline:hover { background: #fff; color: var(--navy); }
-    .btn-outline-dark { background: #fff; color: var(--navy); border-color: var(--border); }
-    .btn-outline-dark:hover { border-color: var(--navy); }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-gold:hover { background: var(--gold-dark); color: var(--white); }
+    .btn-outline { background: rgba(255, 255, 255, 0.08); color: var(--white); border-color: rgba(255, 255, 255, 0.32); }
+    .btn-outline:hover { background: var(--white); color: var(--navy); }
     .btn-sm { padding: 8px 13px; font-size: 13px; border-radius: 8px; }
-    .btn-danger { background: #fee2e2; color: var(--danger); border-color: #fecaca; }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fecaca; border-color: rgba(239, 68, 68, 0.4); }
 
     .hero-controls {
-      position: absolute; left: 0; right: 0; bottom: 22px; z-index: 10;
+      position: absolute; left: 0; right: 0; bottom: 20px; z-index: 10;
       display: flex; align-items: center; justify-content: center; gap: 10px;
     }
     .hero-dot {
       width: 11px; height: 11px; border-radius: 999px; border: none;
-      background: rgba(255,255,255,0.4); cursor: pointer; transition: 0.25s;
+      background: rgba(255, 255, 255, 0.35); cursor: pointer; transition: 0.25s;
     }
-    .hero-dot.active { width: 30px; background: var(--gold-bright); }
+    .hero-dot.active { width: 30px; background: var(--gold); }
 
-    /* Stats Strip */
-    .stats-strip { background: var(--navy-2); border-top: 3px solid var(--gold); color: #fff; }
+    /* Stats */
+    .stats-strip { background: var(--navy-3); border-top: 3px solid var(--gold); border-bottom: 1px solid var(--border); }
     .stats-grid {
-      max-width: 1280px; margin: 0 auto; padding: 26px 24px;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px;
+      max-width: 1280px; margin: 0 auto; padding: 24px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px;
     }
-    .stat-box { border-left: 3px solid var(--gold-bright); padding-left: 14px; }
-    .stat-num { font-size: 30px; font-weight: 800; color: var(--gold-bright); line-height: 1.1; }
-    .stat-label { font-size: 13.5px; color: #cbd5e1; }
+    .stat-box { border-left: 3px solid var(--gold); padding-left: 14px; }
+    .stat-num { font-size: 28px; font-weight: 800; color: var(--gold); line-height: 1.1; }
+    .stat-label { font-size: 13.5px; color: var(--light); }
 
-    /* Split / About / Leadership */
-    .split-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 38px; align-items: center; }
+    /* Split & Cards */
+    .split-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
     .media-frame { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); }
-    .media-frame img { width: 100%; height: 390px; object-fit: cover; }
+    .media-frame img { width: 100%; height: 380px; object-fit: cover; }
 
-    /* Grids & Cards */
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
     .card {
-      background: var(--bg);
+      background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s, border-color 0.2s;
     }
-    section.block.alt .card { background: var(--bg); }
-    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-    .card-img { position: relative; height: 210px; background: var(--surface-2); overflow: hidden; }
+    .card:hover { transform: translateY(-4px); border-color: rgba(245, 166, 35, 0.55); }
+    .card-img { position: relative; height: 210px; background: var(--navy-3); overflow: hidden; }
     .card-img img { width: 100%; height: 100%; object-fit: cover; }
     .card-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .badge-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .badge {
       font-size: 11.5px; font-weight: 700; padding: 3px 9px;
-      border-radius: 999px; background: var(--surface-2); color: var(--navy-2);
+      border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: var(--light);
     }
     .badge.gold { background: var(--gold-soft); color: var(--gold); }
-    .card h3 { font-size: 18px; font-weight: 800; color: var(--navy); }
+    .card h3 { font-size: 18px; font-weight: 800; color: var(--white); }
     .card p { font-size: 14px; color: var(--muted); }
-    .price-tag { font-size: 22px; font-weight: 800; color: var(--navy); }
+    .price-tag { font-size: 22px; font-weight: 800; color: var(--gold); }
     .price-tag small { font-size: 12px; color: var(--muted); font-weight: 600; }
     .card-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; }
 
@@ -317,117 +288,98 @@
     .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
     .filter-chip {
       padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border);
-      background: #fff; color: var(--ink-2); font-weight: 700; font-size: 13.5px; cursor: pointer;
+      background: var(--navy-3); color: var(--light); font-weight: 700; font-size: 13.5px; cursor: pointer;
     }
-    .filter-chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .filter-chip.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
 
-    /* Clients Marquee */
-    .marquee { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; padding: 18px 0; }
-    .marquee-track { display: flex; gap: 14px; width: max-content; padding: 0 18px; }
-    .client-pill {
-      padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface); font-weight: 700; font-size: 14px; color: var(--navy-2);
-      white-space: nowrap;
-    }
-
-    /* Process Steps */
+    /* Process & Clients */
     .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
-    .step-card {
-      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 22px; box-shadow: var(--shadow);
-    }
+    .step-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
     .step-num {
-      width: 36px; height: 36px; border-radius: 10px; background: var(--navy);
-      color: var(--gold-bright); font-weight: 800; display: grid; place-items: center; margin-bottom: 12px;
+      width: 38px; height: 38px; border-radius: 10px; background: var(--gold);
+      color: var(--navy); font-weight: 900; display: grid; place-items: center; margin-bottom: 12px;
     }
+    .marquee { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card-bg); padding: 16px 0; }
+    .marquee-track { display: flex; flex-wrap: wrap; gap: 12px; padding: 0 18px; }
+    .client-pill { padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--navy-3); font-weight: 700; font-size: 13.5px; color: var(--light); }
 
-    /* FAQ */
-    .faq-list { display: flex; flex-direction: column; gap: 10px; }
-    .faq-item { border: 1px solid var(--border); border-radius: 12px; background: #fff; overflow: hidden; }
-    .faq-q {
-      width: 100%; text-align: left; padding: 16px 20px; background: #fff; border: none;
-      font-weight: 700; font-size: 15.5px; color: var(--navy); cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    }
-    .faq-a { display: none; padding: 0 20px 18px; color: var(--ink-2); font-size: 14.5px; }
-    .faq-item.open .faq-a { display: block; }
-
-    /* Contact */
+    /* Contact & Forms */
     .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; }
-    .form-panel {
-      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 26px; box-shadow: var(--shadow);
-    }
+    .form-panel { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
     .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: var(--navy-2); }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: var(--light); }
     .field input, .field select, .field textarea {
       width: 100%; padding: 11px 13px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface); font-size: 14px;
+      border: 1px solid var(--border); background: var(--navy); color: var(--white); font-size: 14px;
     }
-    .field textarea { min-height: 96px; resize: vertical; }
+    .field textarea { min-height: 92px; resize: vertical; }
 
     /* Footer */
-    footer.site-footer { background: var(--navy); color: #cbd5e1; padding: 56px 0 92px; }
-    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; margin-bottom: 32px; }
-    .footer-grid h4 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+    footer.site-footer { background: #060d18; color: var(--muted); padding: 54px 0 92px; border-top: 1px solid var(--border); }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; margin-bottom: 30px; }
+    .footer-grid h4 { color: var(--gold); font-size: 15px; margin-bottom: 12px; }
     .footer-grid ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
-    .footer-grid a:hover { color: var(--gold-bright); }
-    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; }
+    .footer-grid a:hover { color: var(--gold); }
+    .footer-bottom { border-top: 1px solid var(--border); padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; }
 
     /* Modals & Lightbox */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; z-index: 1500;
-      background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px);
+      background: rgba(3, 8, 16, 0.84); backdrop-filter: blur(5px);
       padding: 20px; overflow-y: auto; align-items: center; justify-content: center;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
       width: min(980px, 100%); max-height: 90vh; overflow-y: auto;
-      background: #fff; color: var(--ink); border-radius: 18px;
-      box-shadow: var(--shadow-lg); padding: 26px; position: relative;
+      background: var(--navy-2); color: var(--light); border: 1px solid var(--border);
+      border-radius: 18px; box-shadow: var(--shadow); padding: 26px; position: relative;
     }
     .modal-close {
       position: sticky; float: right; top: 0; width: 36px; height: 36px;
-      border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
-      font-size: 20px; cursor: pointer; z-index: 10;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--navy-3);
+      color: var(--white); font-size: 20px; cursor: pointer; z-index: 10;
     }
     .cms-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
     .cms-tab {
       padding: 8px 14px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--surface); font-weight: 700; font-size: 13px; cursor: pointer;
+      background: var(--navy-3); color: var(--light); font-weight: 700; font-size: 13px; cursor: pointer;
     }
-    .cms-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .cms-tab.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
     .cms-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
     .cms-row {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+      padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--navy-3);
     }
     .cms-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .lightbox {
       display: none; position: fixed; inset: 0; z-index: 2000;
-      background: rgba(2, 6, 23, 0.94); align-items: center; justify-content: center; padding: 24px;
+      background: rgba(2, 6, 23, 0.96); align-items: center; justify-content: center; padding: 24px;
     }
     .lightbox.open { display: flex; }
-    .lightbox img { max-width: 92vw; max-height: 86vh; border-radius: 12px; }
-    .lightbox-close {
-      position: fixed; top: 20px; right: 24px; width: 44px; height: 44px;
-      border-radius: 999px; border: none; background: rgba(255,255,255,0.16); color: #fff; font-size: 24px; cursor: pointer;
+    .lightbox img { max-width: 90vw; max-height: 84vh; border-radius: 12px; }
+    .lightbox-btn {
+      position: fixed; width: 46px; height: 46px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.14);
+      color: var(--white); font-size: 22px; cursor: pointer;
     }
+    .lightbox-close { top: 20px; right: 24px; }
+    .lightbox-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+    .lightbox-next { right: 20px; top: 50%; transform: translateY(-50%); }
 
     /* Floating WA + Top */
     .fab-stack { position: fixed; right: 20px; bottom: 84px; z-index: 1100; display: flex; flex-direction: column; gap: 10px; }
     .fab {
       width: 48px; height: 48px; border-radius: 999px; display: grid; place-items: center;
-      color: #fff; font-weight: 800; box-shadow: var(--shadow-lg); border: none; cursor: pointer;
+      color: var(--white); font-weight: 800; box-shadow: var(--shadow); border: none; cursor: pointer;
     }
     .fab.wa { background: #16a34a; font-size: 13px; }
-    .fab.top { background: var(--navy); font-size: 18px; }
+    .fab.top { background: var(--gold); color: var(--navy); font-size: 18px; }
 
     /* Toast */
     .toast {
       position: fixed; left: 50%; top: 82px; transform: translateX(-50%) translateY(-20px);
-      background: var(--navy); color: #fff; border: 1px solid var(--gold-bright);
+      background: #060d18; color: var(--white); border: 1px solid var(--gold);
       padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
       opacity: 0; pointer-events: none; transition: 0.25s; z-index: 2500;
     }
@@ -437,7 +389,8 @@
       .split-grid, .contact-grid, .footer-grid, .cms-grid-2 { grid-template-columns: 1fr; }
       nav.primary-nav {
         display: none; position: absolute; left: 0; right: 0; top: 100%;
-        background: #fff; border-bottom: 1px solid var(--border); padding: 14px 24px; flex-direction: column; align-items: stretch;
+        background: var(--navy); border-bottom: 1px solid var(--border);
+        padding: 14px 24px; flex-direction: column; align-items: stretch;
       }
       nav.primary-nav.open { display: flex; }
       .hamburger { display: grid; place-items: center; }
@@ -445,25 +398,23 @@
   </style>
 </head>
 <body>
-  <!-- Top Utility Bar -->
   <div class="topbar">
     <div class="topbar-inner">
-      <div class="topbar-left">
-        <a href="tel:01783476254">📞 01783-476254</a>
-        <a href="https://wa.me/8801783476254" target="_blank" rel="noopener noreferrer">💬 WhatsApp সাপোর্ট</a>
+      <div class="topbar-group">
+        <a href="tel:01783476254">01783-476254</a>
+        <a href="https://wa.me/8801783476254" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <span data-editable="topbar_note">জিওটেকনিক্যাল • স্ট্রাকচারাল • ডিজিটাল ইঞ্জিনিয়ারিং স্টোর</span>
       </div>
-      <div class="topbar-right">
-        <span class="sync-pill local" id="syncPill"><span class="sync-dot"></span><span id="syncText">Local/Demo Sync</span></span>
+      <div class="topbar-group">
+        <span class="sync-pill warn" id="syncPill"><span class="sync-dot"></span><span id="syncText">Connecting...</span></span>
         <button type="button" class="admin-btn primary" id="openAuthBtn">Google লগ-ইন</button>
       </div>
     </div>
   </div>
 
-  <!-- Header & Tab Navigation -->
   <header class="main-header">
     <div class="nav-inner">
-      <div class="brand" data-tab-target="home">
+      <button type="button" class="brand" data-tab-target="home">
         <div class="img-edit-wrap">
           <img id="brandLogo" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHSjjhWGQK4yDBTA_fux8ddVDHp669TMJxb4I_uPfndEZr_iPFRSyJml0_fTvV3eqdgvBXQurdoihIzrVe24_E8Wu_Gx1daVjKJIR0i5_M-VBl8mHuiGUbFNXsFT7zM8PZZSIl3XHPvcqHs1v8c9bo-YUxGypGQHCJkv5-7sy6BfIieh5bxpSnNmFKvh0w/w400-h400/Rafiya%20PNG%20(2).png" alt="Rafiya Construction & Engineering Logo" />
           <button type="button" class="img-edit-badge" data-img-key="logo">ছবি বদলান</button>
@@ -472,36 +423,35 @@
           <div class="brand-title" data-editable="brand_name">Rafiya Construction &amp; Engineering</div>
           <div class="brand-sub" data-editable="brand_sub">Engr. Rayhan Tanmoy • Build with Trust &amp; Precision</div>
         </div>
-      </div>
+      </button>
 
       <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Menu">☰</button>
 
       <nav class="primary-nav" id="primaryNav">
         <button type="button" class="nav-tab active" data-tab-target="home">হোম</button>
+        <button type="button" class="nav-tab" data-tab-target="process">প্রসেস</button>
+        <button type="button" class="nav-tab" data-tab-target="about">আমাদের সম্পর্কে</button>
         <button type="button" class="nav-tab" data-tab-target="services">সার্ভিস</button>
         <button type="button" class="nav-tab" data-tab-target="projects">প্রজেক্ট</button>
-        <button type="button" class="nav-tab" data-tab-target="team">টিম ও ক্লায়েন্ট</button>
+        <button type="button" class="nav-tab" data-tab-target="store">ডিজিটাল স্টোর</button>
         <button type="button" class="nav-tab" data-tab-target="contact">যোগাযোগ</button>
-        <button type="button" class="nav-store-btn" data-tab-target="store">ডিজিটাল স্টোর</button>
       </nav>
     </div>
   </header>
 
-  <!-- Floating Admin Studio Bar -->
   <div class="admin-bar" id="adminBar">
-    <span style="font-size:12px;color:#fbbf24;font-weight:700;padding-left:6px;" id="adminIdentity">অ্যাডমিন স্টুডিও</span>
-    <button type="button" class="admin-btn" id="toggleEditBtn">✏️ ইডিট মোড: বন্ধ</button>
-    <button type="button" class="admin-btn primary" id="openCmsBtn">🗂️ CMS ম্যানেজার</button>
-    <button type="button" class="admin-btn" id="exportJsonBtn">⬇ JSON</button>
-    <label class="admin-btn" style="cursor:pointer;">⬆ JSON <input type="file" id="importJsonInput" accept="application/json" hidden /></label>
+    <span style="font-size:12px;color:var(--gold);font-weight:700;padding-left:6px;" id="adminIdentity">ভিজিটর মোড</span>
+    <button type="button" class="admin-btn" id="toggleEditBtn">ইডিট মোড: বন্ধ</button>
+    <button type="button" class="admin-btn primary" id="openCmsBtn">CMS ম্যানেজার</button>
+    <button type="button" class="admin-btn" id="exportJsonBtn">JSON Export</button>
+    <label class="admin-btn" style="cursor:pointer;">JSON Import <input type="file" id="importJsonInput" accept="application/json" hidden /></label>
     <button type="button" class="admin-btn danger" id="logoutBtn" style="display:none;">লগ-আউট</button>
   </div>
 
-  <!-- TAB 1: HOME (GeoStruc-inspired landing page) -->
   <main>
+    <!-- HOME -->
     <div class="tab-view active" id="view-home">
       <section class="hero" id="heroSlider"></section>
-
       <div class="stats-strip" id="statsStrip"></div>
 
       <section class="block">
@@ -509,10 +459,10 @@
           <div>
             <div class="eyebrow">আমাদের পরিচয়</div>
             <h2 style="font-size:clamp(26px,3vw,36px);font-weight:800;margin-bottom:14px;" data-editable="about_title">আধুনিক সয়েল মেকানিক্স, স্ট্রাকচারাল ডিজাইন ও নির্ভরযোগ্য নির্মাণ</h2>
-            <p style="color:var(--ink-2);margin-bottom:14px;" data-editable="about_body">Rafiya Construction &amp; Engineering বাংলাদেশের আবাসিক, বাণিজ্যিক ও ইন্ডাস্ট্রিয়াল প্রকল্পে সয়েল টেস্ট, ফাউন্ডেশন, স্ট্রাকচারাল অ্যানালাইসিস, BOQ ও সাইট সুপারভিশন সেবা প্রদান করে। পাশাপাশি ইঞ্জিনিয়ারদের কাজের গতি বাড়াতে আমাদের ডিজিটাল স্টোরে রয়েছে EngiCore Pro, Excel BOQ/BBS, DWG প্ল্যান ও PDF গাইড।</p>
+            <p style="color:var(--muted);margin-bottom:18px;" data-editable="about_body">Rafiya Construction &amp; Engineering বাংলাদেশের আবাসিক, বাণিজ্যিক ও ইন্ডাস্ট্রিয়াল প্রকল্পে সয়েল টেস্ট, ফাউন্ডেশন, স্ট্রাকচারাল অ্যানালাইসিস, BOQ ও সাইট সুপারভিশন সেবা প্রদান করে।</p>
             <div class="cta-row">
-              <button type="button" class="btn btn-navy" data-tab-target="services">সব সার্ভিস দেখুন</button>
-              <button type="button" class="btn btn-outline-dark" data-tab-target="team">টিম ও ক্লায়েন্ট</button>
+              <button type="button" class="btn btn-gold" data-tab-target="about">বিস্তারিত দেখুন</button>
+              <button type="button" class="btn btn-outline" data-tab-target="store">ডিজিটাল স্টোর</button>
             </div>
           </div>
           <div class="img-edit-wrap media-frame">
@@ -526,115 +476,77 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <div class="eyebrow">কোর সার্ভিস</div>
-              <h2 data-editable="home_srv_head">আমাদের ইঞ্জিনিয়ারিং সেবাসমূহ</h2>
-            </div>
-            <button type="button" class="btn btn-outline-dark btn-sm" data-tab-target="services">সম্পূর্ণ সার্ভিস ট্যাব →</button>
-          </div>
-          <div class="grid-3" id="homeServicesGrid"></div>
-        </div>
-      </section>
-
-      <section class="block">
-        <div class="container">
-          <div class="section-head">
-            <div>
               <div class="eyebrow">ডিজিটাল স্টোর</div>
-              <h2 data-editable="home_store_head">EngiCore Pro, Excel BOQ, DWG ও ফাইলসমূহ</h2>
+              <h2>EngiCore Pro, Excel BOQ, DWG ও ফাইলসমূহ</h2>
             </div>
-            <button type="button" class="btn btn-gold btn-sm" data-tab-target="store">সব প্রোডাক্ট দেখুন →</button>
+            <button type="button" class="btn btn-gold btn-sm" data-tab-target="store">সব প্রোডাক্ট →</button>
           </div>
           <div class="grid-3" id="homeStoreGrid"></div>
         </div>
       </section>
 
-      <section class="block alt">
+      <section class="block">
         <div class="container">
           <div class="section-head">
             <div>
-              <div class="eyebrow">বাছাইকৃত প্রজেক্ট</div>
-              <h2 data-editable="home_proj_head">সম্পন্ন ও চলমান প্রকল্প</h2>
+              <div class="eyebrow">প্রজেক্ট ঝলক</div>
+              <h2>সম্পন্ন ও চলমান প্রকল্প</h2>
             </div>
-            <button type="button" class="btn btn-outline-dark btn-sm" data-tab-target="projects">সব প্রজেক্ট দেখুন →</button>
+            <button type="button" class="btn btn-outline btn-sm" data-tab-target="projects">সব প্রজেক্ট →</button>
           </div>
           <div class="grid-3" id="homeProjectsGrid"></div>
         </div>
       </section>
+    </div>
 
+    <!-- PROCESS -->
+    <div class="tab-view" id="view-process">
       <section class="block">
         <div class="container">
           <div class="section-head">
-            <div>
-              <div class="eyebrow">কর্মপদ্ধতি</div>
-              <h2>৫ ধাপে প্রজেক্ট ডেলিভারি</h2>
-            </div>
+            <div><div class="eyebrow">কর্মপদ্ধতি</div><h2>৫ ধাপে প্রজেক্ট ডেলিভারি</h2></div>
           </div>
           <div class="steps-grid" id="processGrid"></div>
         </div>
       </section>
+    </div>
 
-      <section class="block alt">
+    <!-- ABOUT -->
+    <div class="tab-view" id="view-about">
+      <section class="block">
         <div class="container">
           <div class="section-head">
-            <div>
-              <div class="eyebrow">বিশ্বস্ত ক্লায়েন্ট</div>
-              <h2>যাদের সাথে আমরা কাজ করেছি</h2>
-            </div>
+            <div><div class="eyebrow">আমাদের সম্পর্কে</div><h2>নেতৃত্ব ও ক্লায়েন্ট তালিকা</h2></div>
           </div>
-          <div class="marquee"><div class="marquee-track" id="clientsTrack"></div></div>
-        </div>
-      </section>
-
-      <section class="block">
-        <div class="container split-grid">
-          <div>
-            <div class="eyebrow">FAQ</div>
-            <h2 style="font-size:30px;font-weight:800;margin-bottom:16px;">সাধারণ জিজ্ঞাসা</h2>
-            <div class="faq-list" id="faqList"></div>
-          </div>
-          <div class="form-panel">
-            <div class="eyebrow">দ্রুত কোটেশন</div>
-            <h3 style="font-size:22px;font-weight:800;margin-bottom:8px;">WhatsApp-এ প্রজেক্ট বা ফাইল অর্ডার</h3>
-            <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">আপনার নাম, চাহিদা ও লিংক লিখে সরাসরি যোগাযোগ করুন।</p>
-            <form id="homeQuoteForm">
-              <div class="field"><label>আপনার নাম</label><input type="text" id="hqName" required placeholder="যেমন: মো. রায়হান" /></div>
-              <div class="field"><label>বিষয় / সার্ভিস বা ফাইল</label><input type="text" id="hqTopic" required placeholder="EngiCore Pro / সয়েল টেস্ট / BOQ" /></div>
-              <div class="field"><label>বিস্তারিত</label><textarea id="hqMsg" placeholder="লোকেশন, তলা সংখ্যা বা প্রয়োজনের বিবরণ..."></textarea></div>
-              <button type="submit" class="btn btn-gold" style="width:100%;">WhatsApp-এ পাঠান</button>
-            </form>
+          <div class="grid-3" id="teamGrid"></div>
+          <div style="margin-top:36px;">
+            <h3 style="font-size:20px;margin-bottom:14px;">বিশ্বস্ত ক্লায়েন্ট</h3>
+            <div class="marquee"><div class="marquee-track" id="clientsTrack"></div></div>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- TAB 2: SERVICES -->
+    <!-- SERVICES -->
     <div class="tab-view" id="view-services">
       <section class="block">
         <div class="container">
           <div class="section-head">
-            <div>
-              <div class="eyebrow">সার্ভিস ক্যাটালগ</div>
-              <h2>জিওটেকনিক্যাল, স্ট্রাকচারাল ও কনসালটেন্সি</h2>
-              <p>যেকোনো সার্ভিস অ্যাডমিন CMS থেকে যুক্ত, ইডিট বা ডিলিট করতে পারবেন।</p>
-            </div>
-            <button type="button" class="btn btn-navy btn-sm" data-cms-tab="services">+ সার্ভিস যুক্ত/ইডিট</button>
+            <div><div class="eyebrow">সার্ভিস ক্যাটালগ</div><h2>জিওটেকনিক্যাল, স্ট্রাকচারাল ও কনসালটেন্সি</h2></div>
+            <button type="button" class="btn btn-gold btn-sm" data-cms-tab="services">+ সার্ভিস যুক্ত/ইডিট</button>
           </div>
           <div class="grid-3" id="servicesGrid"></div>
         </div>
       </section>
     </div>
 
-    <!-- TAB 3: PROJECTS -->
+    <!-- PROJECTS -->
     <div class="tab-view" id="view-projects">
       <section class="block">
         <div class="container">
           <div class="section-head">
-            <div>
-              <div class="eyebrow">প্রজেক্ট পোর্টফোলিও</div>
-              <h2>সকল প্রজেক্ট তালিকা</h2>
-              <p>ক্যাটাগরি ফিল্টার করুন, বিস্তারিত দেখুন অথবা অ্যাডমিন থেকে নতুন প্রজেক্ট যুক্ত/ইডিট/ডিলিট করুন।</p>
-            </div>
-            <button type="button" class="btn btn-navy btn-sm" data-cms-tab="projects">+ প্রজেক্ট যুক্ত/ইডিট</button>
+            <div><div class="eyebrow">প্রজেক্ট পোর্টফোলিও</div><h2>সকল প্রজেক্ট তালিকা</h2></div>
+            <button type="button" class="btn btn-gold btn-sm" data-cms-tab="projects">+ প্রজেক্ট যুক্ত/ইডিট</button>
           </div>
           <div class="filter-bar" id="projectFilters"></div>
           <div class="grid-3" id="projectsGrid"></div>
@@ -642,16 +554,12 @@
       </section>
     </div>
 
-    <!-- TAB 4: DIGITAL STORE -->
+    <!-- DIGITAL STORE -->
     <div class="tab-view" id="view-store">
       <section class="block">
         <div class="container">
           <div class="section-head">
-            <div>
-              <div class="eyebrow">RCE ডিজিটাল স্টোর</div>
-              <h2>EngiCore Pro, Excel BOQ, AutoCAD DWG ও PDF</h2>
-              <p>ওয়েব অ্যাপ, হিসাবের শিট এবং ড্রয়িং ফাইল কিনতে WhatsApp-এ অর্ডার করুন।</p>
-            </div>
+            <div><div class="eyebrow">RCE ডিজিটাল স্টোর</div><h2>EngiCore Pro, Excel BOQ, AutoCAD DWG ও PDF</h2></div>
             <button type="button" class="btn btn-gold btn-sm" data-cms-tab="products">+ ফাইল/অ্যাপ যুক্ত করুন</button>
           </div>
           <div class="filter-bar" id="storeFilters"></div>
@@ -660,42 +568,12 @@
       </section>
     </div>
 
-    <!-- TAB 5: TEAM & CLIENTS -->
-    <div class="tab-view" id="view-team">
-      <section class="block">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <div class="eyebrow">নেতৃত্ব ও টিম</div>
-              <h2>আমাদের ইঞ্জিনিয়ারিং টিম</h2>
-            </div>
-            <button type="button" class="btn btn-navy btn-sm" data-cms-tab="team">+ টিম সদস্য যুক্ত/ইডিট</button>
-          </div>
-          <div class="grid-3" id="teamGrid"></div>
-        </div>
-      </section>
-      <section class="block alt">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <div class="eyebrow">ক্লায়েন্ট তালিকা</div>
-              <h2>প্রতিষ্ঠান ও ডেভেলপার পার্টনার</h2>
-            </div>
-          </div>
-          <div class="grid-4" id="clientsCardsGrid"></div>
-        </div>
-      </section>
-    </div>
-
-    <!-- TAB 6: CONTACT -->
+    <!-- CONTACT -->
     <div class="tab-view" id="view-contact">
       <section class="block">
         <div class="container">
           <div class="section-head">
-            <div>
-              <div class="eyebrow">যোগাযোগ</div>
-              <h2>অফিস ও সরাসরি পরামর্শ</h2>
-            </div>
+            <div><div class="eyebrow">যোগাযোগ</div><h2>অফিস ও সরাসরি পরামর্শ</h2></div>
           </div>
           <div class="contact-grid">
             <div id="officesList" style="display:flex;flex-direction:column;gap:14px;"></div>
@@ -706,7 +584,7 @@
                 <div class="field"><label>ফোন / WhatsApp</label><input type="text" id="cfPhone" required /></div>
                 <div class="field"><label>সেবা / প্রোডাক্ট</label><input type="text" id="cfService" value="Structural & Geotechnical Consultancy" /></div>
                 <div class="field"><label>বিস্তারিত বার্তা</label><textarea id="cfMsg" required></textarea></div>
-                <button type="submit" class="btn btn-navy" style="width:100%;">WhatsApp-এ পাঠান</button>
+                <button type="submit" class="btn btn-gold" style="width:100%;">WhatsApp-এ পাঠান</button>
               </form>
             </div>
           </div>
@@ -715,18 +593,19 @@
     </div>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <h4 data-editable="brand_name">Rafiya Construction &amp; Engineering</h4>
-          <p style="font-size:13.5px;color:#94a3b8;" data-editable="footer_about">নিরাপদ কাঠামো, নির্ভুল জিওটেকনিক্যাল সমাধান এবং রেডি ডিজিটাল ইঞ্জিনিয়ারিং টুলস।</p>
+          <p style="font-size:13.5px;" data-editable="footer_about">নিরাপদ কাঠামো, নির্ভুল জিওটেকনিক্যাল সমাধান এবং রেডি ডিজিটাল ইঞ্জিনিয়ারিং টুলস।</p>
         </div>
         <div>
           <h4>ট্যাবসমূহ</h4>
           <ul>
             <li><a href="#home" data-tab-target="home">হোম</a></li>
+            <li><a href="#process" data-tab-target="process">প্রসেস</a></li>
+            <li><a href="#about" data-tab-target="about">আমাদের সম্পর্কে</a></li>
             <li><a href="#services" data-tab-target="services">সার্ভিস</a></li>
             <li><a href="#projects" data-tab-target="projects">প্রজেক্ট</a></li>
             <li><a href="#store" data-tab-target="store">ডিজিটাল স্টোর</a></li>
@@ -751,45 +630,64 @@
       </div>
       <div class="footer-bottom">
         <span>© <span id="yearNow"></span> Rafiya Construction &amp; Engineering. সর্বস্বত্ব সংরক্ষিত।</span>
-        <span id="footerModeNote">Google লগ-ইন করে সবকিছু লাইভ ক্লাউডে সেভ করুন।</span>
+        <span>Firestore Path: /artifacts/rafiya-engineering/public/data/rce_cms/main</span>
       </div>
     </div>
   </footer>
 
-  <!-- Floating Buttons -->
   <div class="fab-stack">
     <a class="fab wa" href="https://wa.me/8801783476254" target="_blank" rel="noopener noreferrer" title="WhatsApp">WA</a>
     <button type="button" class="fab top" id="scrollTopBtn" title="উপরে যান">↑</button>
   </div>
 
-  <!-- Project Detail Modal -->
-  <div class="modal-backdrop" id="projectModal">
+  <!-- Project Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true">
     <div class="modal-box">
-      <button type="button" class="modal-close" data-close="projectModal">×</button>
+      <button type="button" class="modal-close" data-close="projectModal" aria-label="Close">×</button>
       <div id="projectModalBody"></div>
     </div>
   </div>
 
   <!-- Auth Modal -->
-  <div class="modal-backdrop" id="authModal">
-    <div class="modal-box" style="max-width:480px;">
-      <button type="button" class="modal-close" data-close="authModal">×</button>
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:500px;">
+      <button type="button" class="modal-close" data-close="authModal" aria-label="Close">×</button>
       <div class="eyebrow">অ্যাডমিন প্রমাণীকরণ</div>
-      <h3 style="font-size:22px;font-weight:800;margin-bottom:10px;">Google দিয়ে লগ-ইন করুন</h3>
-      <p style="color:var(--muted);font-size:14px;margin-bottom:18px;">লগ-ইন করলে আপনি যেকোনো টেক্সট, ছবি, প্রজেক্ট ও ডিজিটাল স্টোর আইটেম যুক্ত, ইডিট বা ডিলিট করতে পারবেন। Firebase কনফিগার না থাকলে ডেমো ওনার মোডেও কাজ করা যাবে।</p>
+      <h3 style="font-size:22px;font-weight:800;margin-bottom:10px;color:var(--white);">Google দিয়ে লগ-ইন করুন</h3>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:14px;">অনুমোদিত Google অ্যাকাউন্ট দিয়ে লগ-ইন করলে Firestore ক্লাউডে সংরক্ষণ হবে। লোকাল প্রিভিউতে রুলস ব্লক করলে নিচের Allowlist বা Preview Mode ব্যবহার করতে পারেন।</p>
+      <div class="field">
+        <label>অ্যাডমিন ইমেইল বা UID (ঐচ্ছিক লোকাল Allowlist)</label>
+        <input type="text" id="adminAllowInput" placeholder="your-email@gmail.com" />
+      </div>
       <div class="cta-row">
         <button type="button" class="btn btn-gold" id="googleSignInBtn" style="flex:1;">Google Sign-In</button>
-        <button type="button" class="btn btn-outline-dark" id="demoOwnerBtn">ডেমো ওনার মোড</button>
+        <button type="button" class="btn btn-outline" id="previewAdminBtn">Preview Admin</button>
       </div>
     </div>
   </div>
 
-  <!-- CMS Manager Modal -->
-  <div class="modal-backdrop" id="cmsModal">
+  <!-- Image URL Modal -->
+  <div class="modal-backdrop" id="imgModal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:500px;">
+      <button type="button" class="modal-close" data-close="imgModal" aria-label="Close">×</button>
+      <div class="eyebrow">ছবি পরিবর্তন</div>
+      <h3 style="font-size:20px;font-weight:800;margin-bottom:12px;color:var(--white);">নতুন ছবির URL দিন</h3>
+      <form id="imgUrlForm">
+        <div class="field">
+          <label>HTTPS ছবির URL</label>
+          <input type="url" id="imgUrlInput" required placeholder="https://..." />
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;">সেভ করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CMS Modal -->
+  <div class="modal-backdrop" id="cmsModal" role="dialog" aria-modal="true">
     <div class="modal-box">
-      <button type="button" class="modal-close" data-close="cmsModal">×</button>
+      <button type="button" class="modal-close" data-close="cmsModal" aria-label="Close">×</button>
       <div class="eyebrow">CMS ম্যানেজার</div>
-      <h3 style="font-size:23px;font-weight:800;">সকল ডেটা যুক্ত, ইডিট ও ডিলিট করুন</h3>
+      <h3 style="font-size:23px;font-weight:800;color:var(--white);">সকল ডেটা যুক্ত, ইডিট ও ডিলিট করুন</h3>
       <div class="cms-tabs" id="cmsTabs">
         <button type="button" class="cms-tab active" data-cms="projects">প্রজেক্ট</button>
         <button type="button" class="cms-tab" data-cms="products">ডিজিটাল স্টোর</button>
@@ -797,7 +695,6 @@
         <button type="button" class="cms-tab" data-cms="slides">হিরো স্লাইড</button>
         <button type="button" class="cms-tab" data-cms="team">টিম</button>
         <button type="button" class="cms-tab" data-cms="clients">ক্লায়েন্ট</button>
-        <button type="button" class="cms-tab" data-cms="faqs">FAQ</button>
       </div>
       <div id="cmsBody"></div>
     </div>
@@ -805,20 +702,44 @@
 
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox">
-    <button type="button" class="lightbox-close" id="lightboxClose">×</button>
+    <button type="button" class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <button type="button" class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
     <img id="lightboxImg" src="" alt="Preview" />
+    <button type="button" class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Next">›</button>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAzZ0VDlvFdxAIYf0iN-dgbib9aioybG_g",
+      authDomain: "rafiya-engineering.firebaseapp.com",
+      projectId: "rafiya-engineering",
+      storageBucket: "rafiya-engineering.firebasestorage.app",
+      messagingSenderId: "195766563859",
+      appId: "1:195766563859:web:ea75cfa88fdba7a28abbe6"
+    };
 
     const WA_NUMBER = "8801783476254";
-    const STORAGE_KEY = "rce_geostruc_state_v1";
-    const appId = typeof __app_id !== "undefined" ? __app_id : "rce-geostruc-portal";
+    const FALLBACK_IMG = "https://images.pexels.com/photos/5292559/pexels-photo-5292559.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=700&w=600";
+    const STORAGE_KEY = "rce_portal_state_v2";
+    const ADMIN_ALLOWLIST = []; // Add authorized emails or UIDs if needed
 
     const defaultState = {
       texts: {
@@ -826,10 +747,7 @@
         brand_name: "Rafiya Construction & Engineering",
         brand_sub: "Engr. Rayhan Tanmoy • Build with Trust & Precision",
         about_title: "আধুনিক সয়েল মেকানিক্স, স্ট্রাকচারাল ডিজাইন ও নির্ভরযোগ্য নির্মাণ",
-        about_body: "Rafiya Construction & Engineering বাংলাদেশের আবাসিক, বাণিজ্যিক ও ইন্ডাস্ট্রিয়াল প্রকল্পে সয়েল টেস্ট, ফাউন্ডেশন, স্ট্রাকচারাল অ্যানালাইসিস, BOQ ও সাইট সুপারভিশন সেবা প্রদান করে। পাশাপাশি ইঞ্জিনিয়ারদের কাজের গতি বাড়াতে আমাদের ডিজিটাল স্টোরে রয়েছে EngiCore Pro, Excel BOQ/BBS, DWG প্ল্যান ও PDF গাইড।",
-        home_srv_head: "আমাদের ইঞ্জিনিয়ারিং সেবাসমূহ",
-        home_store_head: "EngiCore Pro, Excel BOQ, DWG ও ফাইলসমূহ",
-        home_proj_head: "সম্পন্ন ও চলমান প্রকল্প",
+        about_body: "Rafiya Construction & Engineering বাংলাদেশের আবাসিক, বাণিজ্যিক ও ইন্ডাস্ট্রিয়াল প্রকল্পে সয়েল টেস্ট, ফাউন্ডেশন, স্ট্রাকচারাল অ্যানালাইসিস, BOQ ও সাইট সুপারভিশন সেবা প্রদান করে।",
         footer_about: "নিরাপদ কাঠামো, নির্ভুল জিওটেকনিক্যাল সমাধান এবং রেডি ডিজিটাল ইঞ্জিনিয়ারিং টুলস।"
       },
       images: {
@@ -850,13 +768,6 @@
           title: "EngiCore Pro অ্যাপ, রেডি Excel BOQ এবং AutoCAD DWG ফাইল",
           subtitle: "প্রকৌশলীদের সময় বাঁচাতে তৈরি প্রফেশনাল ক্যালকুলেটর, টেমপ্লেট ও ড্রয়িং প্যাক।",
           img: "https://images.pexels.com/photos/8961146/pexels-photo-8961146.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600"
-        },
-        {
-          id: "s3",
-          tag: "QUALITY ASSURANCE",
-          title: "পরিকল্পনা থেকে হ্যান্ডওভার — সম্পূর্ণ স্বচ্ছ তত্ত্বাবধান",
-          subtitle: "৮+ বছরের অভিজ্ঞতায় ১২০+ প্রজেক্টে বিশ্বস্ত ইঞ্জিনিয়ারিং পার্টনার।",
-          img: "https://images.pexels.com/photos/5292559/pexels-photo-5292559.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600"
         }
       ],
       stats: [
@@ -868,63 +779,75 @@
       services: [
         { id: "srv1", category: "Geotechnical", title: "সয়েল টেস্ট ও জিওটেকনিক্যাল রিপোর্ট", desc: "SPT বোরিং, ল্যাব টেস্ট, সেফ বেয়ারিং ক্যাপাসিটি এবং পাইল ডিজাইন সুপারিশ।" },
         { id: "srv2", category: "Structural", title: "স্ট্রাকচারাল ডিজাইন ও ETABS/SAFE", desc: "ভূমিকম্প ও বায়ু লোড বিশ্লেষণসহ কলাম, বিম, স্ল্যাব ও ফাউন্ডেশন ডিজাইন।" },
-        { id: "srv3", category: "Architecture", title: "আর্কিটেকচারাল প্ল্যান ও 3D ভিউ", desc: "রাজউক/পৌরসভা অনুমোদন উপযোগী ফ্লোর প্ল্যান, এলিভেশন ও ফটোরিয়ালিস্টিক রেন্ডার।" },
-        { id: "srv4", category: "Estimation", title: "বাজেট ও বিল অব কোয়ান্টিটি (BOQ)", desc: "রড, সিমেন্ট, বালি, ইট ও ফিনিশিং কাজের নির্ভুল পরিমাণ ও খরচের হিসাব।" },
-        { id: "srv5", category: "MEP", title: "MEP ও ফায়ার সেফটি ডিজাইন", desc: "ইলেকট্রিক্যাল লোড, প্লাম্বিং, পাম্পিং ও অগ্নি নিরাপত্তা লেআউট।" },
-        { id: "srv6", category: "Supervision", title: "কনস্ট্রাকশন কোয়ালিটি কন্ট্রোল", desc: "সাইট ভিজিট, কংক্রিট সিলিন্ডার টেস্ট, রিবার চেক ও প্রজেক্ট ম্যানেজমেন্ট।" }
+        { id: "srv3", category: "Estimation", title: "বাজেট ও বিল অব কোয়ান্টিটি (BOQ)", desc: "রড, সিমেন্ট, বালি, ইট ও ফিনিশিং কাজের নির্ভুল পরিমাণ ও খরচের হিসাব।" }
       ],
       projects: [
-        { id: "p1", title: "আর্কিটেকচারাল মাস্টারপ্ল্যান", category: "Planning", location: "পাবনা / বাংলাদেশ", building: "মাস্টারপ্ল্যান", status: "সম্পন্ন", services: "Planning & Design", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDcG2KfVOOTY8cv5rAWvGCv0YIGi1wYjZO9qSK-HpNEnTN1FPLqUpnkgxteau-C34UKEG5a9Pa1c8mmRXeWmhKKJwKD1qffFscZyp-GDQqYtpyQvRbEceampkgMJjHZqE3y1qgL0LaX1O_as9ZUIXrw1JnXq6N3fS7d76Hqim1IxBaBAKWriu7OKzzbs3n/s1600/3.jpg", desc: "সাইট পরিকল্পনা, প্রবেশপথ ও জোনিং মাস্টারপ্ল্যান।" },
-        { id: "p2", title: "ফাইনাল আর্কিটেকচারাল ভিউ", category: "Design", location: "রাজশাহী বিভাগ", building: "আবাসিক ভবন", status: "সম্পন্ন", services: "Architectural Design", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjLZiwYjVOiTylaNGW5JDzIAZp4r13Jotmn1HzU3jBJxmtzeRrISegt5A_S1kQ1OS1qKCc081rhIW_rSTjB1iW-IxVxO0sZ66UYYbqOMuKJOeggw5s3mS27yDFP7owTRX7hHVx9CmN5wvI8DMMqGY1QZ4EArlCDqztYBpygKliK23oyIKqHHlxsh8ye3S1K/s1600/fainal%20view%202.jpg", desc: "আধুনিক সম্মুখভাগ ও ভেন্টিলেশন-বান্ধব লেআউট।" },
-        { id: "p3", title: "কনস্ট্রাকশন ওয়ার্ক", category: "Construction", location: "কাশিনাথপুর, পাবনা", building: "আরসিসি ভবন", status: "চলমান", services: "Construction QC", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj9kxlao831QC-6qmh5BHXFSUi2G1nD4YrBb-tIGzyA0QjkBaTnOGAZJnMDmUWl7SCpOS1o2fxP1kuLYBblNPElydXGcXu0sDABi_rqvcMTfrF9cBFdfmB1bKIvKHEjs6CAagy1d2_uwWp3Pean8RVmTP2H_RIK9lZ689jyFF8rmFPoPF_XlJMNhrQyqq3_/s1600/IMG-20251022-WA0003.jpg", desc: "কাঠামোগত কাজের ধাপে ধাপে মান নিয়ন্ত্রণ।" },
-        { id: "p4", title: "অন-গোয়িং প্রজেক্ট", category: "Development", location: "সিরাজগঞ্জ / পাবনা", building: "মাল্টি-স্টোরিড", status: "চলমান", services: "Project Management", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSnz1Y_4x4jRbtF677Je-NWZ5B_tBD7-1WjG1HbE2-Q9g_C21gA1Vn796myKAomarsgf2VcFfdJiZ2D1gP9G6Sa8UdKjq-229xAxyZV6X2Gj9Q0HzbfajtX0TWK6aiphwOmi1HK3ShyphenhyphenLti9RX2xJD-LuP5WVOpYsK_GfQtJtIENBUN1Gr_KW-5UNuGoS6m/s1600/IMG-20251029-WA0008.jpg", desc: "নির্মাণ অগ্রগতি ও সাইট সেফটি মনিটরিং।" },
-        { id: "p5", title: "সম্পন্ন প্রজেক্ট — গাজী সালাউদ্দিন", category: "Completed", location: "বাংলাদেশ", building: "প্রাইভেট প্রজেক্ট", status: "সম্পন্ন", services: "Design & Supervision", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimZh-9hJ_oM8c-N2bywr1FeY2k58wkvkHIBUBJeqA5aQE0_lnQDt2idzuf0hSOW4n_nmXuEkZcgK-fkIa5tRqwTZpwffId0YtGPVIvG9RuBvcTLX9PZAxW0f15Xn2ZnxaUfyo8RSSi7NT9lrX4Cv75hlGKi4vtS2xAUnmFVC7es_5OT4sXpmaUNjtPNeg8/s1600/Md%20Gazi%20Salauddin%20%20%287%29.jpeg", desc: "নির্ধারিত সময়ে হ্যান্ডওভারকৃত প্রজেক্ট।" },
-        { id: "p6", title: "হাই-রাইজ ডেভেলপমেন্ট রেফারেন্স", category: "Reference", location: "রেফারেন্স", building: "হাই-রাইজ", status: "Reference", img: "https://images.pexels.com/photos/5292559/pexels-photo-5292559.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=700&w=600", desc: "উচ্চ ভবনের স্ট্রাকচারাল কনসেপ্ট রেফারেন্স।" }
+        { id: "p1", title: "আর্কিটেকচারাল মাস্টারপ্ল্যান", category: "Planning", location: "পাবনা", status: "সম্পন্ন", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDcG2KfVOOTY8cv5rAWvGCv0YIGi1wYjZO9qSK-HpNEnTN1FPLqUpnkgxteau-C34UKEG5a9Pa1c8mmRXeWmhKKJwKD1qffFscZyp-GDQqYtpyQvRbEceampkgMJjHZqE3y1qgL0LaX1O_as9ZUIXrw1JnXq6N3fS7d76Hqim1IxBaBAKWriu7OKzzbs3n/s1600/3.jpg", desc: "সাইট পরিকল্পনা ও জোনিং মাস্টারপ্ল্যান।" },
+        { id: "p2", title: "ফাইনাল আর্কিটেকচারাল ভিউ", category: "Design", location: "রাজশাহী", status: "সম্পন্ন", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjLZiwYjVOiTylaNGW5JDzIAZp4r13Jotmn1HzU3jBJxmtzeRrISegt5A_S1kQ1OS1qKCc081rhIW_rSTjB1iW-IxVxO0sZ66UYYbqOMuKJOeggw5s3mS27yDFP7owTRX7hHVx9CmN5wvI8DMMqGY1QZ4EArlCDqztYBpygKliK23oyIKqHHlxsh8ye3S1K/s1600/fainal%20view%202.jpg", desc: "আধুনিক সম্মুখভাগ ও ভেন্টিলেশন-বান্ধব লেআউট।" },
+        { id: "p3", title: "কনস্ট্রাকশন ওয়ার্ক", category: "Construction", location: "কাশিনাথপুর", status: "চলমান", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj9kxlao831QC-6qmh5BHXFSUi2G1nD4YrBb-tIGzyA0QjkBaTnOGAZJnMDmUWl7SCpOS1o2fxP1kuLYBblNPElydXGcXu0sDABi_rqvcMTfrF9cBFdfmB1bKIvKHEjs6CAagy1d2_uwWp3Pean8RVmTP2H_RIK9lZ689jyFF8rmFPoPF_XlJMNhrQyqq3_/s1600/IMG-20251022-WA0003.jpg", desc: "কাঠামোগত কাজের ধাপে ধাপে মান নিয়ন্ত্রণ।" }
       ],
       products: [
-        { id: "engicore-pro", title: "EngiCore Pro — Engineering Web App", category: "Web App", format: "Web App", price: 1200, demo: "https://engicore-pro.vercel.app/", img: "https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=500&w=800", desc: "সিভিল ইঞ্জিনিয়ারদের জন্য স্মার্ট ওয়েব অ্যাপ্লিকেশন, ক্যালকুলেশন ও প্রজেক্ট টুলস।" },
-        { id: "excel-boq", title: "কমপ্লিট বিল্ডিং BOQ ও এস্টিমেট শিট", category: "Excel", format: ".xlsx", price: 500, demo: "", img: "https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=500&w=800", desc: "অটোমেটেড ফর্মুলাসহ রড, সিমেন্ট, বালি, ইট ও ফিনিশিং হিসাবের এক্সেল ফাইল।" },
-        { id: "excel-bbs", title: "বার বেন্ডিং সিডিউল (BBS) ক্যালকুলেটর", category: "Excel", format: ".xlsx", price: 450, demo: "", img: "https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=500&w=800", desc: "কলাম, বিম, স্ল্যাব ও ফাউন্ডেশনের কাটিং লেন্থ ও ওয়েট সামারি।" },
-        { id: "dwg-pack", title: "G+5 আবাসিক AutoCAD DWG প্যাক", category: "DWG", format: ".dwg", price: 850, demo: "", img: "https://images.pexels.com/photos/834892/pexels-photo-834892.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=500&w=800", desc: "ফ্লোর প্ল্যান, এলিভেশন, সেকশন ও স্ট্রাকচারাল ডিটেইলিং ড্রয়িং।" },
-        { id: "pdf-qc", title: "সাইট সুপারভিশন ও QC চেকলিস্ট PDF", category: "PDF", format: ".pdf", price: 250, demo: "", img: "https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=500&w=800", desc: "ঢালাই, কিউরিং ও রিবার ইন্সপেকশনের প্র্যাকটিক্যাল হ্যান্ডবুক।" }
+        { id: "engicore-pro", title: "EngiCore Pro — Engineering Web App", category: "Web App", format: "Web App", price: 1200, demo: "https://engicore-pro.vercel.app/", img: "https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=500&w=800", desc: "সিভিল ইঞ্জিনিয়ারদের জন্য স্মার্ট ওয়েব অ্যাপ্লিকেশন ও ক্যালকুলেটর।" },
+        { id: "excel-boq", title: "কমপ্লিট বিল্ডিং BOQ ও এস্টিমেট শিট", category: "Excel", format: ".xlsx", price: 500, demo: "", img: "https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=500&w=800", desc: "অটোমেটেড ফর্মুলাসহ রড, সিমেন্ট, বালি ও ইটের হিসাব।" },
+        { id: "dwg-pack", title: "G+5 আবাসিক AutoCAD DWG প্যাক", category: "DWG", format: ".dwg", price: 850, demo: "", img: "https://images.pexels.com/photos/834892/pexels-photo-834892.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=500&w=800", desc: "ফ্লোর প্ল্যান, এলিভেশন ও স্ট্রাকচারাল ডিটেইলিং ড্রয়িং।" }
       ],
       team: [
-        { id: "t1", name: "Engr. Rayhan Tanmoy", role: "Chief Engineer & Founder", bio: "স্ট্রাকচারাল ডিজাইন, সয়েল-স্ট্রাকচার ইন্টারঅ্যাকশন ও প্রজেক্ট ম্যানেজমেন্টে ৮+ বছরের অভিজ্ঞতা।" },
-        { id: "t2", name: "RCE Structural Desk", role: "CAD & BIM Unit", bio: "ETABS, SAFE, AutoCAD ও 3D ভিজুয়ালাইজেশন টিম।" },
-        { id: "t3", name: "RCE Field QC Team", role: "Site & Lab Supervision", bio: "সয়েল বোরিং, কংক্রিট টেস্ট ও সাইট কোয়ালিটি কন্ট্রোল।" }
+        { id: "t1", name: "Engr. Rayhan Tanmoy", role: "Chief Engineer & Founder", bio: "স্ট্রাকচারাল ডিজাইন ও প্রজেক্ট ম্যানেজমেন্টে ৮+ বছরের অভিজ্ঞতা।" },
+        { id: "t2", name: "RCE Structural Desk", role: "CAD & BIM Unit", bio: "ETABS, SAFE, AutoCAD ও 3D ভিজুয়ালাইজেশন টিম।" }
       ],
-      clients: [
-        "পাবনা ডেভেলপার্স", "কাশিনাথপুর বিল্ডার্স", "পদ্মা স্ট্রাকচার্স", "উত্তরবঙ্গ রিয়েল এস্টেট", "মেট্রো কনস্ট্রাকশন", "রয়েল আর্কিটেক্টস"
-      ],
-      faqs: [
-        { q: "কিভাবে EngiCore Pro বা Excel/DWG ফাইল কিনব?", a: "ডিজিটাল স্টোর থেকে 'WhatsApp-এ কিনুন' বাটনে ক্লিক করলে প্রোডাক্টের নাম ও মূল্যসহ বার্তা তৈরি হবে। পেমেন্ট নিশ্চিত হলে ফাইল বা অ্যাক্সেস পাঠানো হয়।" },
-        { q: "আমি কি নিজেই লেখা ও ছবি পরিবর্তন করতে পারব?", a: "হ্যাঁ। Google লগ-ইন বা ডেমো ওনার মোডে গিয়ে 'ইডিট মোড' চালু করলে যেকোনো টেক্সট ও ছবি বদলানো যায়, এবং CMS ম্যানেজার থেকে নতুন প্রজেক্ট/ফাইল যোগ, ইডিট বা ডিলিট করা যায়।" },
-        { q: "পরিবর্তনগুলো কি ক্লাউডে সেভ হবে?", a: "Firebase কনফিগারেশন যুক্ত থাকলে Firestore (/artifacts/{appId}/public/data/rce_cms/main)-এ সেভ হয়; না থাকলে ব্রাউজার লোকাল স্টোরেজে সংরক্ষিত থাকে এবং JSON এক্সপোর্ট/ইম্পোর্ট করা যায়।" }
-      ],
+      clients: ["পাবনা ডেভেলপার্স", "কাশিনাথপুর বিল্ডার্স", "পদ্মা স্ট্রাকচার্স", "রয়েল আর্কিটেক্টস"],
       offices: [
-        { title: "প্রধান কার্যালয় (RCE)", address: "কাশিনাথপুর / পাবনা, বাংলাদেশ", phone: "01783-476254", hours: "শনি–বৃহস্পতি, সকাল ৯টা – সন্ধ্যা ৭টা" },
-        { title: "ডিজিটাল স্টোর ও সাপোর্ট", address: "EngiCore Pro Portal & WhatsApp Desk", phone: "+880 1783-476254", hours: "প্রতিদিন অনলাইন ডেলিভারি" }
+        { title: "প্রধান কার্যালয় (RCE)", address: "কাশিনাথপুর / পাবনা, বাংলাদেশ", phone: "01783-476254", hours: "শনি–বৃহস্পতি, সকাল ৯টা – সন্ধ্যা ৭টা" }
       ]
     };
 
-    let state = loadLocalState();
-    let activeProjectCat = "All";
-    let activeStoreCat = "All";
-    let activeCmsTab = "projects";
-    let editMode = false;
-    let isAuthed = false;
-    let db = null;
-    let auth = null;
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(defaultState));
+    }
 
-    function loadLocalState() {
+    function loadLocal() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultState);
+        if (!raw) return cloneDefault();
         const parsed = JSON.parse(raw);
-        return { ...structuredClone(defaultState), ...parsed, texts: { ...defaultState.texts, ...(parsed.texts || {}) }, images: { ...defaultState.images, ...(parsed.images || {}) } };
+        const base = cloneDefault();
+        return {
+          texts: { ...base.texts, ...(parsed.texts || {}) },
+          images: { ...base.images, ...(parsed.images || {}) },
+          slides: Array.isArray(parsed.slides) && parsed.slides.length ? parsed.slides : base.slides,
+          stats: Array.isArray(parsed.stats) && parsed.stats.length ? parsed.stats : base.stats,
+          services: Array.isArray(parsed.services) ? parsed.services : base.services,
+          projects: Array.isArray(parsed.projects) ? parsed.projects : base.projects,
+          products: Array.isArray(parsed.products) ? parsed.products : base.products,
+          team: Array.isArray(parsed.team) ? parsed.team : base.team,
+          clients: Array.isArray(parsed.clients) ? parsed.clients : base.clients,
+          offices: Array.isArray(parsed.offices) && parsed.offices.length ? parsed.offices : base.offices
+        };
       } catch {
-        return structuredClone(defaultState);
+        return cloneDefault();
       }
+    }
+
+    function esc(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function safeUrl(url, fallback = "") {
+      const raw = String(url || "").trim();
+      if (!raw) return fallback;
+      try {
+        const u = new URL(raw, window.location.origin);
+        if (u.protocol === "https:" || u.protocol === "http:") return u.href;
+      } catch {}
+      return fallback;
+    }
+
+    function waUrl(text) {
+      return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
     }
 
     function toast(msg) {
@@ -932,170 +855,239 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+      toast._t = setTimeout(() => el.classList.remove("show"), 3000);
     }
 
-    async function persistState(reason = "সংরক্ষিত হয়েছে") {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
-      if (db) {
-        try {
-          const ref = doc(db, "artifacts", appId, "public", "data", "rce_cms", "main");
-          await setDoc(ref, { ...state, updatedAt: new Date().toISOString() }, { merge: true });
-          setSyncBadge(true, "Firestore Cloud Sync");
-          toast(`${reason} (Cloud)`);
-          return;
-        } catch (err) {
-          console.warn(err);
-        }
-      }
-      setSyncBadge(false, "Local/Demo Sync");
-      toast(`${reason} (Local)`);
-    }
-
-    function setSyncBadge(cloud, label) {
+    function setSyncStatus(mode, text) {
       const pill = document.getElementById("syncPill");
-      pill.className = "sync-pill " + (cloud ? "cloud" : "local");
-      document.getElementById("syncText").textContent = label;
+      pill.className = "sync-pill " + mode;
+      document.getElementById("syncText").textContent = text;
     }
 
-    // Optional Firebase initialization
-    (async function initFirebase() {
-      if (typeof window.__FIREBASE_CONFIG__ === "undefined" || !window.__FIREBASE_CONFIG__) return;
+    let state = loadLocal();
+    let activeProjectCat = "All";
+    let activeStoreCat = "All";
+    let activeCmsTab = "projects";
+    let editMode = false;
+    let isAdmin = false;
+    let pendingImgTarget = null;
+    let lightboxList = [];
+    let lightboxIndex = 0;
+
+    // Firebase init with guards
+    let auth = null;
+    let db = null;
+    let unsubDoc = null;
+    let currentUser = null;
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      setSyncStatus("warn", "Firestore Ready");
+    } catch (err) {
+      console.warn("Firebase init error:", err);
+      setSyncStatus("err", "Local Fallback");
+    }
+
+    const cmsDocRef = db ? doc(db, "artifacts", firebaseConfig.projectId, "public", "data", "rce_cms", "main") : null;
+
+    function isUserAllowedAdmin(user) {
+      if (!user) return false;
+      if (!ADMIN_ALLOWLIST.length) return true;
+      const email = (user.email || "").toLowerCase();
+      return ADMIN_ALLOWLIST.includes(user.uid) || (email && ADMIN_ALLOWLIST.map((x) => x.toLowerCase()).includes(email));
+    }
+
+    function updateAdminUI() {
+      const idEl = document.getElementById("adminIdentity");
+      const authBtn = document.getElementById("openAuthBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+      if (currentUser) {
+        isAdmin = isUserAllowedAdmin(currentUser);
+        idEl.textContent = isAdmin ? `অ্যাডমিন: ${currentUser.email || currentUser.uid}` : "অনুমোদিত নয়";
+        authBtn.textContent = isAdmin ? "Google ✓" : "লগ-ইন";
+        logoutBtn.style.display = "inline-flex";
+      } else if (isAdmin) {
+        idEl.textContent = "Preview Admin";
+        authBtn.textContent = "Google লগ-ইন";
+        logoutBtn.style.display = "inline-flex";
+      } else {
+        idEl.textContent = "ভিজিটর মোড";
+        authBtn.textContent = "Google লগ-ইন";
+        logoutBtn.style.display = "none";
+        editMode = false;
+      }
+      document.body.classList.toggle("edit-mode", editMode && isAdmin);
+      document.querySelectorAll("[data-editable]").forEach((el) => {
+        el.contentEditable = editMode && isAdmin ? "true" : "false";
+      });
+      const tBtn = document.getElementById("toggleEditBtn");
+      tBtn.classList.toggle("active", editMode && isAdmin);
+      tBtn.textContent = editMode && isAdmin ? "ইডিট মোড: চালু" : "ইডিট মোড: বন্ধ";
+    }
+
+    async function persistState(label = "সংরক্ষিত হয়েছে") {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      if (!db || !cmsDocRef) {
+        toast(`${label} (Local)`);
+        return;
+      }
       try {
-        const app = initializeApp(window.__FIREBASE_CONFIG__);
-        auth = getAuth(app);
-        db = getFirestore(app);
-        const ref = doc(db, "artifacts", appId, "public", "data", "rce_cms", "main");
-        const snap = await getDoc(ref);
-        if (snap.exists()) {
-          state = { ...structuredClone(defaultState), ...snap.data() };
+        await setDoc(cmsDocRef, { ...state, updatedAt: new Date().toISOString() }, { merge: true });
+        setSyncStatus("cloud", "Firestore Cloud Sync");
+        toast(`${label} (Cloud)`);
+      } catch (err) {
+        const msg = err && err.code === "permission-denied"
+          ? "Firestore Rules ব্লক করেছে — Local-এ সেভ হয়েছে"
+          : "Cloud সেভ ব্যর্থ — Local-এ সেভ হয়েছে";
+        setSyncStatus("warn", "Local Fallback");
+        toast(msg);
+      }
+    }
+
+    function startCloudListener() {
+      if (!db || !cmsDocRef) return;
+      if (unsubDoc) { unsubDoc(); unsubDoc = null; }
+      getDoc(cmsDocRef).then((snap) => {
+        if (snap.exists() && !editMode) {
+          const data = snap.data();
+          state = { ...cloneDefault(), ...data, texts: { ...defaultState.texts, ...(data.texts || {}) }, images: { ...defaultState.images, ...(data.images || {}) } };
           renderAll();
         }
-        onSnapshot(ref, (docSnap) => {
-          if (docSnap.exists() && !editMode) {
-            state = { ...structuredClone(defaultState), ...docSnap.data() };
+        setSyncStatus("cloud", "Firestore Cloud Sync");
+      }).catch(() => setSyncStatus("warn", "Local Fallback"));
+
+      unsubDoc = onSnapshot(
+        cmsDocRef,
+        (snap) => {
+          if (snap.exists() && !editMode) {
+            const data = snap.data();
+            state = { ...cloneDefault(), ...data, texts: { ...defaultState.texts, ...(data.texts || {}) }, images: { ...defaultState.images, ...(data.images || {}) } };
             renderAll();
           }
-        });
-        onAuthStateChanged(auth, (user) => {
-          if (user && !user.isAnonymous) {
-            setAdminSession(user.email || user.displayName || "Google Admin");
-          }
-        });
-        setSyncBadge(true, "Firestore Cloud Sync");
-      } catch (e) {
-        console.warn("Firebase init skipped:", e);
-      }
-    })();
-
-    function setAdminSession(label) {
-      isAuthed = true;
-      document.getElementById("adminIdentity").textContent = "অ্যাডমিন: " + label;
-      document.getElementById("openAuthBtn").textContent = "লগ-ইন ✓";
-      document.getElementById("logoutBtn").style.display = "inline-flex";
+          setSyncStatus("cloud", "Firestore Cloud Sync");
+        },
+        () => setSyncStatus("warn", "Local Fallback")
+      );
     }
 
-    function waLink(text) {
-      return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+    if (auth) {
+      onAuthStateChanged(auth, (user) => {
+        currentUser = user;
+        updateAdminUI();
+      });
     }
+    startCloudListener();
 
-    function escapeAttr(v = "") {
-      return String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-    }
-
+    // Renderers
     function renderAll() {
       document.querySelectorAll("[data-editable]").forEach((el) => {
         const key = el.getAttribute("data-editable");
-        if (state.texts[key] !== undefined) el.textContent = state.texts[key];
+        if (Object.prototype.hasOwnProperty.call(state.texts, key)) {
+          el.textContent = state.texts[key];
+        }
       });
-      document.getElementById("brandLogo").src = state.images.logo || defaultState.images.logo;
-      document.getElementById("aboutImg").src = state.images.aboutImg || defaultState.images.aboutImg;
+      document.getElementById("brandLogo").src = safeUrl(state.images.logo, defaultState.images.logo);
+      document.getElementById("aboutImg").src = safeUrl(state.images.aboutImg, defaultState.images.aboutImg);
 
       renderHero();
       renderStats();
+      renderProcess();
+      renderTeamClients();
       renderServices();
       renderProjects();
       renderStore();
-      renderTeamAndClients();
-      renderProcess();
-      renderFaqs();
       renderOffices();
-      applyEditModeState();
+      updateAdminUI();
     }
 
     function renderHero() {
       const slider = document.getElementById("heroSlider");
-      const slidesHtml = state.slides.map((s, idx) => `
-        <div class="hero-slide ${idx === 0 ? "active" : ""}" data-slide="${idx}">
-          <img class="bg" src="${escapeAttr(s.img)}" alt="${escapeAttr(s.title)}" />
+      const slides = state.slides.length ? state.slides : defaultState.slides;
+      slider.innerHTML = slides.map((s, i) => `
+        <div class="hero-slide ${i === 0 ? "active" : ""}">
+          <img class="bg" src="${esc(safeUrl(s.img, FALLBACK_IMG))}" alt="${esc(s.title)}" />
           <div class="hero-scrim"></div>
           <div class="container hero-content">
-            <div class="eyebrow">${escapeAttr(s.tag)}</div>
-            <h1>${escapeAttr(s.title)}</h1>
-            <p>${escapeAttr(s.subtitle)}</p>
+            <div class="eyebrow">${esc(s.tag)}</div>
+            <h1>${esc(s.title)}</h1>
+            <p>${esc(s.subtitle)}</p>
             <div class="cta-row">
               <button type="button" class="btn btn-gold" data-tab-target="store">ডিজিটাল স্টোর দেখুন</button>
               <button type="button" class="btn btn-outline" data-tab-target="projects">প্রজেক্ট পোর্টফোলিও</button>
-              <a class="btn btn-outline" href="${escapeAttr(waLink("আসসালামু আলাইকুম, আমি একটি প্রজেক্ট বা ফাইল নিয়ে কথা বলতে চাই।"))}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="btn btn-outline" href="${esc(waUrl("আসসালামু আলাইকুম, আমি একটি প্রজেক্ট বা ফাইল নিয়ে কথা বলতে চাই।"))}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
             </div>
           </div>
-          <button type="button" class="img-edit-badge" data-slide-img="${idx}">স্লাইড ছবি বদলান</button>
+          <button type="button" class="img-edit-badge" data-slide-img="${i}">স্লাইড ছবি</button>
         </div>
-      `).join("");
-      const dotsHtml = `<div class="hero-controls">${state.slides.map((_, i) => `<button type="button" class="hero-dot ${i === 0 ? "active" : ""}" data-dot="${i}"></button>`).join("")}</div>`;
-      slider.innerHTML = slidesHtml + dotsHtml;
+      `).join("") + `<div class="hero-controls">${slides.map((_, i) => `<button type="button" class="hero-dot ${i === 0 ? "active" : ""}" data-dot="${i}" aria-label="Slide ${i + 1}"></button>`).join("")}</div>`;
+
       slider.querySelectorAll("[data-dot]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const i = Number(btn.dataset.dot);
-          slider.querySelectorAll(".hero-slide").forEach((el, k) => el.classList.toggle("active", k === i));
-          slider.querySelectorAll(".hero-dot").forEach((el, k) => el.classList.toggle("active", k === i));
+          const idx = Number(btn.dataset.dot);
+          slider.querySelectorAll(".hero-slide").forEach((el, k) => el.classList.toggle("active", k === idx));
+          slider.querySelectorAll(".hero-dot").forEach((el, k) => el.classList.toggle("active", k === idx));
         });
       });
     }
 
     function renderStats() {
       document.getElementById("statsStrip").innerHTML = `<div class="stats-grid">${
-        state.stats.map((st) => `<div class="stat-box"><div class="stat-num">${escapeAttr(st.num)}</div><div class="stat-label">${escapeAttr(st.label)}</div></div>`).join("")
+        state.stats.map((st) => `<div class="stat-box"><div class="stat-num">${esc(st.num)}</div><div class="stat-label">${esc(st.label)}</div></div>`).join("")
       }</div>`;
     }
 
-    function serviceCardHtml(s) {
-      return `
-        <div class="card">
-          <div class="card-body">
-            <div class="badge-row"><span class="badge gold">${escapeAttr(s.category)}</span></div>
-            <h3>${escapeAttr(s.title)}</h3>
-            <p>${escapeAttr(s.desc)}</p>
-            <div class="card-actions">
-              <a class="btn btn-navy btn-sm" href="${escapeAttr(waLink(`আসসালামু আলাইকুম, "${s.title}" সার্ভিস সম্পর্কে জানতে চাই।`))}" target="_blank" rel="noopener noreferrer">কোটেশন নিন</a>
-            </div>
-          </div>
-        </div>
-      `;
+    function renderProcess() {
+      const steps = [
+        ["১", "সাইট ভিজিট ও সার্ভে", "লোকেশন, ড্রয়িং ও রিকোয়ারমেন্ট সংগ্রহ।"],
+        ["২", "সয়েল ও কোড যাচাই", "মাটির ভারবহন ক্ষমতা ও BNBC যাচাই।"],
+        ["৩", "ডিজাইন ও BOQ", "স্ট্রাকচারাল, আর্কিটেকচারাল ও বাজেট প্রস্তুত।"],
+        ["৪", "সুপারভিশন ও QC", "ধাপে ধাপে মান নিয়ন্ত্রণ ও রিপোর্টিং।"],
+        ["৫", "হ্যান্ডওভার", "চূড়ান্ত ডকুমেন্টেশন ও সাপোর্ট।"]
+      ];
+      document.getElementById("processGrid").innerHTML = steps.map(([n, t, d]) =>
+        `<div class="step-card"><div class="step-num">${n}</div><h3 style="font-size:17px;font-weight:800;margin-bottom:6px;color:var(--white);">${t}</h3><p style="color:var(--muted);font-size:14px;">${d}</p></div>`
+      ).join("");
+    }
+
+    function renderTeamClients() {
+      document.getElementById("teamGrid").innerHTML = state.team.map((m) =>
+        `<div class="card"><div class="card-body"><span class="badge gold">${esc(m.role)}</span><h3>${esc(m.name)}</h3><p>${esc(m.bio)}</p></div></div>`
+      ).join("");
+      document.getElementById("clientsTrack").innerHTML = state.clients.map((c) =>
+        `<div class="client-pill">${esc(c)}</div>`
+      ).join("");
     }
 
     function renderServices() {
-      document.getElementById("servicesGrid").innerHTML = state.services.map(serviceCardHtml).join("");
-      document.getElementById("homeServicesGrid").innerHTML = state.services.slice(0, 3).map(serviceCardHtml).join("");
+      document.getElementById("servicesGrid").innerHTML = state.services.map((s) => `
+        <div class="card"><div class="card-body">
+          <div class="badge-row"><span class="badge gold">${esc(s.category)}</span></div>
+          <h3>${esc(s.title)}</h3>
+          <p>${esc(s.desc)}</p>
+          <div class="card-actions">
+            <a class="btn btn-gold btn-sm" href="${esc(waUrl(`আসসালামু আলাইকুম, "${s.title}" সার্ভিস সম্পর্কে জানতে চাই।`))}" target="_blank" rel="noopener noreferrer">কোটেশন নিন</a>
+          </div>
+        </div></div>
+      `).join("");
     }
 
     function projectCardHtml(p, idx) {
+      const imgSrc = safeUrl(p.img, FALLBACK_IMG);
       return `
         <div class="card">
           <div class="card-img img-edit-wrap">
-            <img src="${escapeAttr(p.img)}" alt="${escapeAttr(p.title)}" />
+            <img src="${esc(imgSrc)}" alt="${esc(p.title)}" />
             <button type="button" class="img-edit-badge" data-proj-img="${idx}">ছবি বদলান</button>
           </div>
           <div class="card-body">
-            <div class="badge-row">
-              <span class="badge gold">${escapeAttr(p.category)}</span>
-              <span class="badge">${escapeAttr(p.status)}</span>
-            </div>
-            <h3>${escapeAttr(p.title)}</h3>
-            <p>${escapeAttr(p.desc)}</p>
+            <div class="badge-row"><span class="badge gold">${esc(p.category)}</span><span class="badge">${esc(p.status)}</span></div>
+            <h3>${esc(p.title)}</h3>
+            <p>${esc(p.desc)}</p>
             <div class="card-actions">
-              <button type="button" class="btn btn-navy btn-sm" data-open-proj="${idx}">বিস্তারিত</button>
-              <button type="button" class="btn btn-outline-dark btn-sm" data-lb-img="${escapeAttr(p.img)}">বড় ছবি</button>
+              <button type="button" class="btn btn-gold btn-sm" data-open-proj="${idx}">বিস্তারিত</button>
+              <button type="button" class="btn btn-outline btn-sm" data-lb-idx="${idx}">বড় ছবি</button>
             </div>
           </div>
         </div>
@@ -1105,7 +1097,7 @@
     function renderProjects() {
       const cats = ["All", ...new Set(state.projects.map((p) => p.category))];
       document.getElementById("projectFilters").innerHTML = cats.map((c) =>
-        `<button type="button" class="filter-chip ${activeProjectCat === c ? "active" : ""}" data-pcat="${escapeAttr(c)}">${c === "All" ? "সবগুলো" : escapeAttr(c)}</button>`
+        `<button type="button" class="filter-chip ${activeProjectCat === c ? "active" : ""}" data-pcat="${esc(c)}">${c === "All" ? "সবগুলো" : esc(c)}</button>`
       ).join("");
       const filtered = activeProjectCat === "All" ? state.projects : state.projects.filter((p) => p.category === activeProjectCat);
       document.getElementById("projectsGrid").innerHTML = filtered.map((p) => projectCardHtml(p, state.projects.indexOf(p))).join("");
@@ -1113,24 +1105,23 @@
     }
 
     function productCardHtml(pr, idx) {
-      const demoBtn = pr.demo ? `<a class="btn btn-outline-dark btn-sm" href="${escapeAttr(pr.demo)}" target="_blank" rel="noopener noreferrer">ডেমো / অ্যাপ</a>` : "";
+      const imgSrc = safeUrl(pr.img, FALLBACK_IMG);
+      const demoSafe = safeUrl(pr.demo, "");
+      const demoBtn = demoSafe ? `<a class="btn btn-outline btn-sm" href="${esc(demoSafe)}" target="_blank" rel="noopener noreferrer">ডেমো / অ্যাপ</a>` : "";
       const buyMsg = `আসসালামু আলাইকুম, ডিজিটাল স্টোর থেকে "${pr.title}" (${pr.format}, ৳${pr.price}) কিনতে চাই।`;
       return `
         <div class="card">
           <div class="card-img img-edit-wrap">
-            <img src="${escapeAttr(pr.img)}" alt="${escapeAttr(pr.title)}" />
+            <img src="${esc(imgSrc)}" alt="${esc(pr.title)}" />
             <button type="button" class="img-edit-badge" data-prod-img="${idx}">ছবি বদলান</button>
           </div>
           <div class="card-body">
-            <div class="badge-row">
-              <span class="badge gold">${escapeAttr(pr.category)}</span>
-              <span class="badge">${escapeAttr(pr.format)}</span>
-            </div>
-            <h3>${escapeAttr(pr.title)}</h3>
-            <p>${escapeAttr(pr.desc)}</p>
-            <div class="price-tag">৳${Number(pr.price || 0).toLocaleString("bn-BD")} <small>এককালীন</small></div>
+            <div class="badge-row"><span class="badge gold">${esc(pr.category)}</span><span class="badge">${esc(pr.format)}</span></div>
+            <h3>${esc(pr.title)}</h3>
+            <p>${esc(pr.desc)}</p>
+            <div class="price-tag">৳${Number(pr.price || 0).toLocaleString("en-US")} <small>এককালীন</small></div>
             <div class="card-actions">
-              <a class="btn btn-gold btn-sm" href="${escapeAttr(waLink(buyMsg))}" target="_blank" rel="noopener noreferrer">WhatsApp-এ কিনুন</a>
+              <a class="btn btn-gold btn-sm" href="${esc(waUrl(buyMsg))}" target="_blank" rel="noopener noreferrer">WhatsApp-এ কিনুন</a>
               ${demoBtn}
             </div>
           </div>
@@ -1141,58 +1132,19 @@
     function renderStore() {
       const cats = ["All", "Web App", "Excel", "DWG", "PDF"];
       document.getElementById("storeFilters").innerHTML = cats.map((c) =>
-        `<button type="button" class="filter-chip ${activeStoreCat === c ? "active" : ""}" data-scat="${escapeAttr(c)}">${c === "All" ? "সবগুলো" : escapeAttr(c)}</button>`
+        `<button type="button" class="filter-chip ${activeStoreCat === c ? "active" : ""}" data-scat="${esc(c)}">${c === "All" ? "সবগুলো" : esc(c)}</button>`
       ).join("");
       const filtered = activeStoreCat === "All" ? state.products : state.products.filter((p) => p.category === activeStoreCat);
       document.getElementById("storeGrid").innerHTML = filtered.map((p) => productCardHtml(p, state.products.indexOf(p))).join("");
       document.getElementById("homeStoreGrid").innerHTML = state.products.slice(0, 3).map((p) => productCardHtml(p, state.products.indexOf(p))).join("");
     }
 
-    function renderTeamAndClients() {
-      document.getElementById("teamGrid").innerHTML = state.team.map((m) => `
-        <div class="card"><div class="card-body">
-          <span class="badge gold">${escapeAttr(m.role)}</span>
-          <h3>${escapeAttr(m.name)}</h3>
-          <p>${escapeAttr(m.bio)}</p>
-        </div></div>
-      `).join("");
-      document.getElementById("clientsTrack").innerHTML = state.clients.concat(state.clients).map((c) => `<div class="client-pill">${escapeAttr(c)}</div>`).join("");
-      document.getElementById("clientsCardsGrid").innerHTML = state.clients.map((c) => `<div class="card"><div class="card-body"><h3>${escapeAttr(c)}</h3><p>Verified Partner</p></div></div>`).join("");
-    }
-
-    function renderProcess() {
-      const steps = [
-        ["১", "সাইট ভিজিট ও সার্ভে", "প্রাথমিক তথ্য, লোকেশন ও রিকোয়ারমেন্ট সংগ্রহ।"],
-        ["২", "সয়েল ও কোড বিশ্লেষণ", "মাটির ভারবহন ক্ষমতা ও BNBC যাচাই।"],
-        ["৩", "ডিজাইন ও BOQ", "স্ট্রাকচারাল, আর্কিটেকচারাল ও বাজেট প্রস্তুত।"],
-        ["৪", "সুপারভিশন ও QC", "ধাপে ধাপে মান নিয়ন্ত্রণ ও রিপোর্টিং।"],
-        ["৫", "হ্যান্ডওভার", "চূড়ান্ত ডকুমেন্টেশন ও সাপোর্ট।"]
-      ];
-      document.getElementById("processGrid").innerHTML = steps.map(([n, t, d]) => `<div class="step-card"><div class="step-num">${n}</div><h3 style="font-size:17px;font-weight:800;margin-bottom:6px;">${t}</h3><p style="color:var(--muted);font-size:14px;">${d}</p></div>`).join("");
-    }
-
-    function renderFaqs() {
-      const list = document.getElementById("faqList");
-      list.innerHTML = state.faqs.map((f, i) => `
-        <div class="faq-item ${i === 0 ? "open" : ""}">
-          <button type="button" class="faq-q">${escapeAttr(f.q)}<span>+</span></button>
-          <div class="faq-a">${escapeAttr(f.a)}</div>
-        </div>
-      `).join("");
-      list.querySelectorAll(".faq-q").forEach((btn) => btn.addEventListener("click", () => btn.parentElement.classList.toggle("open")));
-    }
-
     function renderOffices() {
-      document.getElementById("officesList").innerHTML = state.offices.map((o) => `
-        <div class="card"><div class="card-body">
-          <h3>${escapeAttr(o.title)}</h3>
-          <p>${escapeAttr(o.address)}</p>
-          <p><strong>ফোন:</strong> ${escapeAttr(o.phone)} • <strong>সময়:</strong> ${escapeAttr(o.hours)}</p>
-        </div></div>
-      `).join("");
+      document.getElementById("officesList").innerHTML = state.offices.map((o) =>
+        `<div class="card"><div class="card-body"><h3>${esc(o.title)}</h3><p>${esc(o.address)}</p><p><strong>ফোন:</strong> ${esc(o.phone)} • <strong>সময়:</strong> ${esc(o.hours)}</p></div></div>`
+      ).join("");
     }
 
-    // Tab switching
     function switchTab(tab) {
       document.querySelectorAll(".tab-view").forEach((v) => v.classList.toggle("active", v.id === "view-" + tab));
       document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("active", b.dataset.tabTarget === tab));
@@ -1200,41 +1152,50 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // Inline editing
-    function applyEditModeState() {
-      document.body.classList.toggle("edit-mode", editMode);
-      document.querySelectorAll("[data-editable]").forEach((el) => {
-        el.contentEditable = editMode ? "true" : "false";
-      });
-      const btn = document.getElementById("toggleEditBtn");
-      btn.classList.toggle("active", editMode);
-      btn.textContent = editMode ? "✏️ ইডিট মোড: চালু" : "✏️ ইডিট মোড: বন্ধ";
+    function openLightbox(urls, index) {
+      lightboxList = urls.length ? urls : [FALLBACK_IMG];
+      lightboxIndex = ((index % lightboxList.length) + lightboxList.length) % lightboxList.length;
+      document.getElementById("lightboxImg").src = lightboxList[lightboxIndex];
+      document.getElementById("lightbox").classList.add("open");
     }
 
+    function openImgModal(target, currentUrl) {
+      if (!isAdmin) { toast("ছবি বদলাতে অ্যাডমিন লগ-ইন করুন"); return; }
+      pendingImgTarget = target;
+      document.getElementById("imgUrlInput").value = currentUrl || "";
+      document.getElementById("imgModal").classList.add("open");
+    }
+
+    document.getElementById("imgUrlForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const val = safeUrl(document.getElementById("imgUrlInput").value, "");
+      if (!val) { toast("সঠিক http/https URL দিন"); return; }
+      if (pendingImgTarget?.kind === "images") state.images[pendingImgTarget.key] = val;
+      if (pendingImgTarget?.kind === "slide") state.slides[pendingImgTarget.idx].img = val;
+      if (pendingImgTarget?.kind === "project") state.projects[pendingImgTarget.idx].img = val;
+      if (pendingImgTarget?.kind === "product") state.products[pendingImgTarget.idx].img = val;
+      document.getElementById("imgModal").classList.remove("open");
+      await persistState("ছবি আপডেট হয়েছে");
+      renderAll();
+    });
+
+    // Inline text save
     document.addEventListener("focusout", (e) => {
-      if (!editMode) return;
+      if (!editMode || !isAdmin) return;
       const el = e.target.closest("[data-editable]");
       if (!el) return;
       const key = el.getAttribute("data-editable");
       const val = el.textContent.trim();
-      if (state.texts[key] !== val) {
+      if (key && state.texts[key] !== val) {
         state.texts[key] = val;
         persistState("টেক্সট আপডেট হয়েছে");
       }
     });
 
-    async function promptImageChange(onSave) {
-      const url = prompt("নতুন ছবির URL দিন (অথবা নিচে ফাইল সিলেক্ট করতে বাতিল করে CMS ব্যবহার করুন):", "https://");
-      if (url && url.trim() && url.trim() !== "https://") {
-        onSave(url.trim());
-        await persistState("ছবি পরিবর্তন হয়েছে");
-        renderAll();
-      }
-    }
-
+    // Delegated clicks
     document.addEventListener("click", (e) => {
       const tabBtn = e.target.closest("[data-tab-target]");
-      if (tabBtn && !editMode) { switchTab(tabBtn.dataset.tabTarget); return; }
+      if (tabBtn && !editMode) { e.preventDefault(); switchTab(tabBtn.dataset.tabTarget); return; }
 
       const cmsBtn = e.target.closest("[data-cms-tab]");
       if (cmsBtn) { openCms(cmsBtn.dataset.cmsTab); return; }
@@ -1250,81 +1211,103 @@
         const p = state.projects[Number(openProj.dataset.openProj)];
         if (!p) return;
         document.getElementById("projectModalBody").innerHTML = `
-          <div class="badge-row" style="margin-bottom:10px;"><span class="badge gold">${escapeAttr(p.category)}</span><span class="badge">${escapeAttr(p.status)}</span></div>
-          <h2 style="font-size:26px;font-weight:800;margin-bottom:12px;">${escapeAttr(p.title)}</h2>
-          <img src="${escapeAttr(p.img)}" alt="${escapeAttr(p.title)}" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin-bottom:16px;" />
-          <p style="color:var(--ink-2);margin-bottom:14px;">${escapeAttr(p.desc)}</p>
-          <p style="font-size:14px;color:var(--muted);"><strong>লোকেশন:</strong> ${escapeAttr(p.location)} • <strong>ধরন:</strong> ${escapeAttr(p.building)} • <strong>কাজের পরিধি:</strong> ${escapeAttr(p.services)}</p>
+          <div class="badge-row" style="margin-bottom:10px;"><span class="badge gold">${esc(p.category)}</span><span class="badge">${esc(p.status)}</span></div>
+          <h2 style="font-size:26px;font-weight:800;margin-bottom:12px;color:var(--white);">${esc(p.title)}</h2>
+          <img src="${esc(safeUrl(p.img, FALLBACK_IMG))}" alt="${esc(p.title)}" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin-bottom:14px;" />
+          <p style="color:var(--light);margin-bottom:10px;">${esc(p.desc)}</p>
+          <p style="color:var(--muted);font-size:14px;">লোকেশন: ${esc(p.location || "বাংলাদেশ")}</p>
         `;
         document.getElementById("projectModal").classList.add("open");
         return;
       }
 
-      const lbBtn = e.target.closest("[data-lb-img]");
+      const lbBtn = e.target.closest("[data-lb-idx]");
       if (lbBtn) {
-        document.getElementById("lightboxImg").src = lbBtn.dataset.lbImg;
-        document.getElementById("lightbox").classList.add("open");
+        const urls = state.projects.map((p) => safeUrl(p.img, FALLBACK_IMG));
+        openLightbox(urls, Number(lbBtn.dataset.lbIdx));
         return;
       }
 
       const imgKeyBtn = e.target.closest("[data-img-key]");
-      if (imgKeyBtn) { e.stopPropagation(); promptImageChange((u) => { state.images[imgKeyBtn.dataset.imgKey] = u; }); return; }
+      if (imgKeyBtn) { e.stopPropagation(); openImgModal({ kind: "images", key: imgKeyBtn.dataset.imgKey }, state.images[imgKeyBtn.dataset.imgKey]); return; }
 
       const slideImgBtn = e.target.closest("[data-slide-img]");
-      if (slideImgBtn) { e.stopPropagation(); promptImageChange((u) => { state.slides[Number(slideImgBtn.dataset.slideImg)].img = u; }); return; }
+      if (slideImgBtn) { e.stopPropagation(); const i = Number(slideImgBtn.dataset.slideImg); openImgModal({ kind: "slide", idx: i }, state.slides[i]?.img); return; }
 
       const projImgBtn = e.target.closest("[data-proj-img]");
-      if (projImgBtn) { e.stopPropagation(); promptImageChange((u) => { state.projects[Number(projImgBtn.dataset.projImg)].img = u; }); return; }
+      if (projImgBtn) { e.stopPropagation(); const i = Number(projImgBtn.dataset.projImg); openImgModal({ kind: "project", idx: i }, state.projects[i]?.img); return; }
 
       const prodImgBtn = e.target.closest("[data-prod-img]");
-      if (prodImgBtn) { e.stopPropagation(); promptImageChange((u) => { state.products[Number(prodImgBtn.dataset.prodImg)].img = u; }); return; }
+      if (prodImgBtn) { e.stopPropagation(); const i = Number(prodImgBtn.dataset.prodImg); openImgModal({ kind: "product", idx: i }, state.products[i]?.img); return; }
 
       const closeId = e.target.dataset.close;
       if (closeId) document.getElementById(closeId).classList.remove("open");
     });
 
-    // Auth actions
-    document.getElementById("openAuthBtn").addEventListener("click", () => document.getElementById("authModal").classList.add("open"));
-    document.getElementById("demoOwnerBtn").addEventListener("click", () => {
-      setAdminSession("Demo Owner");
-      editMode = true;
-      applyEditModeState();
-      document.getElementById("authModal").classList.remove("open");
-      toast("ডেমো ওনার মোড ও ইডিট মোড চালু হয়েছে");
+    // Backdrop & Escape handling
+    document.querySelectorAll(".modal-backdrop").forEach((m) => {
+      m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); });
     });
-    document.getElementById("googleSignInBtn").addEventListener("click", async () => {
-      if (!auth) {
-        toast("Firebase কনফিগার নেই — 'ডেমো ওনার মোড' ব্যবহার করুন।");
-        return;
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open, .lightbox.open").forEach((el) => el.classList.remove("open"));
       }
+      const lb = document.getElementById("lightbox");
+      if (lb.classList.contains("open")) {
+        if (e.key === "ArrowLeft") openLightbox(lightboxList, lightboxIndex - 1);
+        if (e.key === "ArrowRight") openLightbox(lightboxList, lightboxIndex + 1);
+      }
+    });
+    document.getElementById("lightboxClose").addEventListener("click", () => document.getElementById("lightbox").classList.remove("open"));
+    document.getElementById("lightboxPrev").addEventListener("click", () => openLightbox(lightboxList, lightboxIndex - 1));
+    document.getElementById("lightboxNext").addEventListener("click", () => openLightbox(lightboxList, lightboxIndex + 1));
+
+    // Auth
+    document.getElementById("openAuthBtn").addEventListener("click", () => document.getElementById("authModal").classList.add("open"));
+    document.getElementById("googleSignInBtn").addEventListener("click", async () => {
+      if (!auth) { toast("Firebase Auth উপলব্ধ নয়"); return; }
       try {
         const res = await signInWithPopup(auth, new GoogleAuthProvider());
-        setAdminSession(res.user.email || res.user.displayName || "Google Admin");
+        currentUser = res.user;
+        updateAdminUI();
         document.getElementById("authModal").classList.remove("open");
-        toast("Google লগ-ইন সফল হয়েছে");
+        toast("Google লগ-ইন সফল");
       } catch (err) {
-        toast("Google লগ-ইন বাতিল বা ব্যর্থ হয়েছে");
+        const code = err?.code || "";
+        if (code === "auth/unauthorized-domain") toast("ডোমেইন Authorize করুন (Firebase Console)");
+        else if (code === "auth/popup-closed-by-user") toast("লগ-ইন পপআপ বন্ধ করা হয়েছে");
+        else toast("Google লগ-ইন ব্যর্থ হয়েছে");
       }
     });
+    document.getElementById("previewAdminBtn").addEventListener("click", () => {
+      const entry = document.getElementById("adminAllowInput").value.trim();
+      if (ADMIN_ALLOWLIST.length && entry && !ADMIN_ALLOWLIST.includes(entry)) {
+        toast("এই ইমেইল/UID অনুমোদিত নয়");
+        return;
+      }
+      isAdmin = true;
+      editMode = true;
+      updateAdminUI();
+      document.getElementById("authModal").classList.remove("open");
+      toast("Preview Admin মোড চালু");
+    });
     document.getElementById("logoutBtn").addEventListener("click", async () => {
-      if (auth) { try { await signOut(auth); } catch {} }
-      isAuthed = false;
+      if (auth && currentUser) { try { await signOut(auth); } catch {} }
+      currentUser = null;
+      isAdmin = false;
       editMode = false;
-      applyEditModeState();
-      document.getElementById("adminIdentity").textContent = "অ্যাডমিন স্টুডিও";
-      document.getElementById("openAuthBtn").textContent = "Google লগ-ইন";
-      document.getElementById("logoutBtn").style.display = "none";
+      updateAdminUI();
       toast("লগ-আউট সম্পন্ন");
     });
-
     document.getElementById("toggleEditBtn").addEventListener("click", () => {
+      if (!isAdmin) { toast("আগে Google লগ-ইন বা Preview Admin করুন"); return; }
       editMode = !editMode;
-      applyEditModeState();
-      toast(editMode ? "ইডিট মোড চালু: যেকোনো টেক্সট/ছবি বদলান" : "ইডিট মোড বন্ধ");
+      updateAdminUI();
     });
 
     // CMS Manager
     function openCms(tab = activeCmsTab) {
+      if (!isAdmin) { toast("CMS ব্যবহার করতে লগ-ইন করুন"); document.getElementById("authModal").classList.add("open"); return; }
       activeCmsTab = tab;
       document.querySelectorAll(".cms-tab").forEach((b) => b.classList.toggle("active", b.dataset.cms === tab));
       renderCmsBody();
@@ -1333,15 +1316,14 @@
     document.getElementById("openCmsBtn").addEventListener("click", () => openCms(activeCmsTab));
     document.getElementById("cmsTabs").addEventListener("click", (e) => {
       const btn = e.target.closest(".cms-tab");
-      if (!btn) return;
-      openCms(btn.dataset.cms);
+      if (btn) openCms(btn.dataset.cms);
     });
 
     function renderCmsBody() {
       const body = document.getElementById("cmsBody");
       const list = state[activeCmsTab] || [];
 
-      const formFields = {
+      const fieldsMap = {
         projects: `
           <div class="cms-grid-2">
             <div class="field"><label>প্রজেক্টের নাম</label><input id="fTitle" required /></div>
@@ -1349,18 +1331,18 @@
             <div class="field"><label>লোকেশন</label><input id="fLoc" value="বাংলাদেশ" /></div>
             <div class="field"><label>স্ট্যাটাস</label><input id="fStatus" value="সম্পন্ন" /></div>
           </div>
-          <div class="field"><label>ছবির URL</label><input id="fImg" value="https://images.pexels.com/photos/5292559/pexels-photo-5292559.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=700&w=600" /></div>
+          <div class="field"><label>ছবির URL</label><input id="fImg" value="${esc(FALLBACK_IMG)}" /></div>
           <div class="field"><label>বিবরণ</label><textarea id="fDesc"></textarea></div>
         `,
         products: `
           <div class="cms-grid-2">
-            <div class="field"><label>প্রোডাক্ট/ফাইলের নাম</label><input id="fTitle" required /></div>
+            <div class="field"><label>নাম</label><input id="fTitle" required /></div>
             <div class="field"><label>ক্যাটাগরি</label><select id="fCat"><option>Web App</option><option>Excel</option><option>DWG</option><option>PDF</option></select></div>
             <div class="field"><label>মূল্য (৳)</label><input type="number" id="fPrice" value="500" /></div>
             <div class="field"><label>ফরম্যাট</label><input id="fFmt" value=".xlsx" /></div>
           </div>
-          <div class="field"><label>ডেমো/অ্যাপ লিংক (ঐচ্ছিক)</label><input id="fDemo" placeholder="https://engicore-pro.vercel.app/" /></div>
-          <div class="field"><label>ছবির URL</label><input id="fImg" value="https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=500&w=800" /></div>
+          <div class="field"><label>ডেমো/অ্যাপ লিংক</label><input id="fDemo" placeholder="https://engicore-pro.vercel.app/" /></div>
+          <div class="field"><label>ছবির URL</label><input id="fImg" value="${esc(FALLBACK_IMG)}" /></div>
           <div class="field"><label>বিবরণ</label><textarea id="fDesc"></textarea></div>
         `,
         services: `
@@ -1375,7 +1357,7 @@
             <div class="field"><label>ট্যাগ</label><input id="fTag" value="RCE ENGINEERING" /></div>
             <div class="field"><label>শিরোনাম</label><input id="fTitle" required /></div>
           </div>
-          <div class="field"><label>ছবির URL</label><input id="fImg" value="https://images.pexels.com/photos/12582115/pexels-photo-12582115.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600" /></div>
+          <div class="field"><label>ছবির URL</label><input id="fImg" value="${esc(FALLBACK_IMG)}" /></div>
           <div class="field"><label>সাবটাইটেল</label><textarea id="fSub"></textarea></div>
         `,
         team: `
@@ -1385,59 +1367,39 @@
           </div>
           <div class="field"><label>পরিচিতি</label><textarea id="fBio"></textarea></div>
         `,
-        clients: `<div class="field"><label>ক্লায়েন্ট/প্রতিষ্ঠানের নাম</label><input id="fName" required /></div>`,
-        faqs: `
-          <div class="field"><label>প্রশ্ন</label><input id="fQ" required /></div>
-          <div class="field"><label>উত্তর</label><textarea id="fA" required></textarea></div>
-        `
-      }[activeCmsTab];
+        clients: `<div class="field"><label>ক্লায়েন্টের নাম</label><input id="fName" required /></div>`
+      };
 
       const rowsHtml = list.map((item, i) => {
-        const label = typeof item === "string" ? item : (item.title || item.name || item.q || "আইটেম");
-        return `
-          <div class="cms-row">
-            <strong>${i + 1}. ${escapeAttr(label)}</strong>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="btn btn-outline-dark btn-sm" data-cms-edit="${i}">ইডিট</button>
-              <button type="button" class="btn btn-danger btn-sm" data-cms-del="${i}">ডিলিট</button>
-            </div>
-          </div>
-        `;
+        const label = typeof item === "string" ? item : (item.title || item.name || "আইটেম");
+        return `<div class="cms-row"><strong>${i + 1}. ${esc(label)}</strong><div style="display:flex;gap:6px;"><button type="button" class="btn btn-outline btn-sm" data-cms-edit="${i}">ইডিট</button><button type="button" class="btn btn-danger btn-sm" data-cms-del="${i}">ডিলিট</button></div></div>`;
       }).join("");
 
       body.innerHTML = `
-        <form id="cmsAddForm" class="form-panel" style="margin-bottom:16px;">
+        <form id="cmsForm" class="form-panel" style="margin-bottom:16px;">
           <input type="hidden" id="cmsEditIdx" value="" />
-          ${formFields}
+          ${fieldsMap[activeCmsTab]}
           <div class="cta-row">
             <button type="submit" class="btn btn-gold btn-sm" id="cmsSaveBtn">যুক্ত / আপডেট করুন</button>
-            <button type="button" class="btn btn-outline-dark btn-sm" id="cmsResetFormBtn">ক্লিয়ার</button>
+            <button type="button" class="btn btn-outline btn-sm" id="cmsClearBtn">ক্লিয়ার</button>
           </div>
         </form>
         <div class="cms-list">${rowsHtml || "<p style='color:var(--muted)'>কোনো আইটেম নেই।</p>"}</div>
       `;
 
-      document.getElementById("cmsResetFormBtn").addEventListener("click", () => renderCmsBody());
-      document.getElementById("cmsAddForm").addEventListener("submit", async (ev) => {
-        ev.preventDefault();
+      document.getElementById("cmsClearBtn").addEventListener("click", () => renderCmsBody());
+      document.getElementById("cmsForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
         const idxVal = document.getElementById("cmsEditIdx").value;
         const idx = idxVal === "" ? -1 : Number(idxVal);
         let entry;
-        if (activeCmsTab === "projects") {
-          entry = { id: "p_" + Date.now(), title: fTitle.value.trim(), category: fCat.value.trim(), location: fLoc.value.trim(), status: fStatus.value.trim(), building: "ভবন", services: fCat.value.trim(), img: fImg.value.trim(), desc: fDesc.value.trim() };
-        } else if (activeCmsTab === "products") {
-          entry = { id: "pr_" + Date.now(), title: fTitle.value.trim(), category: fCat.value, price: Number(fPrice.value || 0), format: fFmt.value.trim(), demo: fDemo.value.trim(), img: fImg.value.trim(), desc: fDesc.value.trim() };
-        } else if (activeCmsTab === "services") {
-          entry = { id: "srv_" + Date.now(), title: fTitle.value.trim(), category: fCat.value.trim(), desc: fDesc.value.trim() };
-        } else if (activeCmsTab === "slides") {
-          entry = { id: "s_" + Date.now(), tag: fTag.value.trim(), title: fTitle.value.trim(), img: fImg.value.trim(), subtitle: fSub.value.trim() };
-        } else if (activeCmsTab === "team") {
-          entry = { id: "t_" + Date.now(), name: fName.value.trim(), role: fRole.value.trim(), bio: fBio.value.trim() };
-        } else if (activeCmsTab === "clients") {
-          entry = fName.value.trim();
-        } else if (activeCmsTab === "faqs") {
-          entry = { q: fQ.value.trim(), a: fA.value.trim() };
-        }
+        if (activeCmsTab === "projects") entry = { id: "p_" + Date.now(), title: fTitle.value.trim(), category: fCat.value.trim(), location: fLoc.value.trim(), status: fStatus.value.trim(), img: safeUrl(fImg.value, FALLBACK_IMG), desc: fDesc.value.trim() };
+        else if (activeCmsTab === "products") entry = { id: "pr_" + Date.now(), title: fTitle.value.trim(), category: fCat.value, price: Number(fPrice.value || 0), format: fFmt.value.trim(), demo: safeUrl(fDemo.value, ""), img: safeUrl(fImg.value, FALLBACK_IMG), desc: fDesc.value.trim() };
+        else if (activeCmsTab === "services") entry = { id: "srv_" + Date.now(), title: fTitle.value.trim(), category: fCat.value.trim(), desc: fDesc.value.trim() };
+        else if (activeCmsTab === "slides") entry = { id: "s_" + Date.now(), tag: fTag.value.trim(), title: fTitle.value.trim(), img: safeUrl(fImg.value, FALLBACK_IMG), subtitle: fSub.value.trim() };
+        else if (activeCmsTab === "team") entry = { id: "t_" + Date.now(), name: fName.value.trim(), role: fRole.value.trim(), bio: fBio.value.trim() };
+        else if (activeCmsTab === "clients") entry = fName.value.trim();
+
         if (idx >= 0) state[activeCmsTab][idx] = entry;
         else state[activeCmsTab].unshift(entry);
         await persistState("CMS আপডেট হয়েছে");
@@ -1448,7 +1410,7 @@
       body.querySelectorAll("[data-cms-del]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           state[activeCmsTab].splice(Number(btn.dataset.cmsDel), 1);
-          await persistState("ডিলিট সম্পন্ন হয়েছে");
+          await persistState("ডিলিট হয়েছে");
           renderAll();
           renderCmsBody();
         });
@@ -1459,21 +1421,12 @@
           const i = Number(btn.dataset.cmsEdit);
           const item = state[activeCmsTab][i];
           document.getElementById("cmsEditIdx").value = String(i);
-          if (activeCmsTab === "projects") {
-            fTitle.value = item.title; fCat.value = item.category; fLoc.value = item.location || ""; fStatus.value = item.status || ""; fImg.value = item.img || ""; fDesc.value = item.desc || "";
-          } else if (activeCmsTab === "products") {
-            fTitle.value = item.title; fCat.value = item.category; fPrice.value = item.price; fFmt.value = item.format; fDemo.value = item.demo || ""; fImg.value = item.img || ""; fDesc.value = item.desc || "";
-          } else if (activeCmsTab === "services") {
-            fTitle.value = item.title; fCat.value = item.category; fDesc.value = item.desc || "";
-          } else if (activeCmsTab === "slides") {
-            fTag.value = item.tag; fTitle.value = item.title; fImg.value = item.img; fSub.value = item.subtitle || "";
-          } else if (activeCmsTab === "team") {
-            fName.value = item.name; fRole.value = item.role; fBio.value = item.bio || "";
-          } else if (activeCmsTab === "clients") {
-            fName.value = item;
-          } else if (activeCmsTab === "faqs") {
-            fQ.value = item.q; fA.value = item.a;
-          }
+          if (activeCmsTab === "projects") { fTitle.value = item.title; fCat.value = item.category; fLoc.value = item.location || ""; fStatus.value = item.status || ""; fImg.value = item.img || ""; fDesc.value = item.desc || ""; }
+          else if (activeCmsTab === "products") { fTitle.value = item.title; fCat.value = item.category; fPrice.value = item.price; fFmt.value = item.format; fDemo.value = item.demo || ""; fImg.value = item.img || ""; fDesc.value = item.desc || ""; }
+          else if (activeCmsTab === "services") { fTitle.value = item.title; fCat.value = item.category; fDesc.value = item.desc || ""; }
+          else if (activeCmsTab === "slides") { fTag.value = item.tag; fTitle.value = item.title; fImg.value = item.img; fSub.value = item.subtitle || ""; }
+          else if (activeCmsTab === "team") { fName.value = item.name; fRole.value = item.role; fBio.value = item.bio || ""; }
+          else if (activeCmsTab === "clients") { fName.value = item; }
           document.getElementById("cmsSaveBtn").textContent = "পরিবর্তন সেভ করুন";
         });
       });
@@ -1484,9 +1437,9 @@
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url; a.download = "rce-cms-backup.json"; a.click();
+      a.href = url; a.download = "rce-portal-backup.json"; a.click();
       URL.revokeObjectURL(url);
-      toast("JSON ব্যাকআপ ডাউনলোড হয়েছে");
+      toast("JSON Export সম্পন্ন");
     });
 
     document.getElementById("importJsonInput").addEventListener("change", async (e) => {
@@ -1494,29 +1447,27 @@
       if (!file) return;
       try {
         const parsed = JSON.parse(await file.text());
-        state = { ...structuredClone(defaultState), ...parsed };
-        await persistState("JSON ইমপোর্ট হয়েছে");
+        state = { ...cloneDefault(), ...parsed };
+        await persistState("JSON Import সম্পন্ন");
         renderAll();
       } catch {
         toast("সঠিক JSON ফাইল নয়");
       }
+      e.target.value = "";
     });
 
-    // Forms & UI helpers
-    document.getElementById("homeQuoteForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const msg = `আসসালামু আলাইকুম, নাম: ${hqName.value}\nবিষয়: ${hqTopic.value}\nবিস্তারিত: ${hqMsg.value}`;
-      window.open(waLink(msg), "_blank", "noopener,noreferrer");
-    });
+    // Contact form
     document.getElementById("contactForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const msg = `আসসালামু আলাইকুম, নাম: ${cfName.value}\nফোন: ${cfPhone.value}\nসেবা: ${cfService.value}\nবার্তা: ${cfMsg.value}`;
-      window.open(waLink(msg), "_blank", "noopener,noreferrer");
+      const name = document.getElementById("cfName").value.trim();
+      const phone = document.getElementById("cfPhone").value.trim();
+      const srv = document.getElementById("cfService").value.trim();
+      const msg = document.getElementById("cfMsg").value.trim();
+      window.open(waUrl(`আসসালামু আলাইকুম, নাম: ${name}\nফোন: ${phone}\nসেবা: ${srv}\nবার্তা: ${msg}`), "_blank", "noopener,noreferrer");
     });
 
     document.getElementById("hamburgerBtn").addEventListener("click", () => document.getElementById("primaryNav").classList.toggle("open"));
     document.getElementById("scrollTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-    document.getElementById("lightboxClose").addEventListener("click", () => document.getElementById("lightbox").classList.remove("open"));
     document.getElementById("yearNow").textContent = new Date().getFullYear();
 
     renderAll();
